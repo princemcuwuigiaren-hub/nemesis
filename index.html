@@ -667,6 +667,12 @@ details.prAdv>summary{min-height:44px;display:flex;align-items:center;font-famil
 details.prAdv>summary::-webkit-details-marker{display:none}
 details.prAdv>summary::after{content:"+";margin-left:auto;font-size:18px}
 details.prAdv[open]>summary::after{content:"\2212"}
+
+.btn.sm,.btn.back-sm,.lg-head+*+.kb-actions .btn,.kb-actions .btn,.lg-head~.btn.fit,.lg-head~.btn-row .btn{min-height:36px;padding:0 12px;font-size:13px}
+.btn.sm{white-space:nowrap}.btn.back-sm{width:36px;padding:0;flex:0 0 36px}
+.lg-head{margin-bottom:8px;gap:8px}.lg-title{font-size:18px}
+.lg-head~.btn:not(.fab){min-height:36px;padding:0 12px;font-size:13px;width:auto}
+.fw-gallery-card{min-height:0}
 </style>
 </head>
 <body>
@@ -923,7 +929,7 @@ async function vLibrary(){
 async function vWorkspace(){
   const n=await dbGet("novels",S.novelId);
   if(!n){S={screen:"lib",novelId:null,tab:"brief"};return vLibrary()}
-  const T=[["brief","home","Brief"],["plan","layers","Plan"],["floor","sparkles","Floor"],["ledger","compass","Ledger"]];
+  const T=[["brief","home","Home"],["ledger","compass","Story"],["plan","layers","Plan"],["floor","sparkles","Write"]];
   return view(bar(back,esc(n.title),gear("nset")),'<div id="tabBody" style="flex:1;display:flex;flex-direction:column;min-height:0;position:relative;overflow-y:auto;">'+await tabBody(n)+'</div>',
     '<nav class="bottom-nav" aria-label="Workspace sections">'+T.map(t=>'<button class="nav-btn'+(S.tab===t[0]?" active":"")+'" data-tab="'+t[0]+'"><span class="nav-icon-wrap">'+icon(t[1],21)+'</span><span>'+t[2]+'</span></button>').join("")+'</nav>')}
 
@@ -931,7 +937,7 @@ async function vWorkspace(){
 async function vNset(){
   const n=await dbGet("novels",S.novelId);if(!n)return vLibrary();
   return view(bar(back,"Novel settings"),'<form class="section-pad" onsubmit="saveNovel(event)"><div class="field"><label>Title</label><input type="text" name="t" value="'+esc(n.title)+'" required></div><div class="field"><label>Premise</label><textarea name="p" rows="5">'+esc(n.premise)+'</textarea></div>'+scopeHtml("ns",n)+'<button type="button" class="btn ghost" data-act="prose" style="width:100%;margin-bottom:10px">Prose preferences</button><button class="btn primary" style="width:100%">Save</button>'
-    +'<div class="card" style="margin-top:18px"><div class="card-title">Director authority</div>'+tierRadios(n.autonomy||"guided","setNovelTier")+delegHtml(n)+'</div>'
+    +'<div class="card" style="margin-top:18px"><div class="card-title">Planning</div>'+planCtl(n)+'</div>'+'<div class="card" style="margin-top:18px"><div class="card-title">Director authority</div>'+tierRadios(n.autonomy||"guided","setNovelTier")+delegHtml(n)+'</div>'
     +'<button type="button" class="btn danger" style="width:100%;margin-top:6px" data-act="delnovel">Delete novel</button></form>')}
 async function saveNovel(e){e.preventDefault();const n=await dbGet("novels",S.novelId),f=e.target;n.title=f.t.value.trim();n.premise=f.p.value.trim();const sc=scopeRead("ns");if(!sc)return;Object.assign(n,sc);await save("novels",n);toast("Saved");render()}
 async function setNovelTier(v){const n=await dbGet("novels",S.novelId);n.autonomy=v;await save("novels",n);toast("Director authority changed")}
@@ -1053,6 +1059,11 @@ function openNewNovel(){
 const STEPS=["Concept","Plan","Write","Finish"],STEPIDX={conception:0,planning:1,production:2,complete:3};
 const propCard=p=>{const x=p.payload;return '<div class="card" style="border-left:3px solid var(--voice)"><div style="display:flex;gap:8px;align-items:center;margin-bottom:4px"><span class="pill voice">Proposed</span><span class="card-sub" style="margin:0">'+esc(catLabel(x.kind))+'</span></div><div class="card-title">'+esc(x.name)+'</div><div class="card-sub">'+esc(x.summary)+'</div>'+(x.facts&&x.facts.length?'<ul class="card-sub" style="margin:6px 0 0;padding-left:18px">'+x.facts.map(f=>'<li>'+esc(f)+'</li>').join("")+'</ul>':'')+(x.profile&&profHas(x.profile)?'<div class="card-sub" style="margin-top:6px">'+esc(profText(x.profile))+'</div>':'')+'<div class="btn-row" style="margin-top:10px"><button class="btn primary" data-do="approve" data-id="'+p.id+'">Approve</button><button class="btn ghost" data-do="modify" data-id="'+p.id+'">Modify</button><button class="btn ghost" data-do="reject" data-id="'+p.id+'">Reject</button></div></div>'};
 
+async function homeMore(n){
+  const D=await floorData(n);let h=await queueCard(n,D);
+  const recs=D.list.map(x=>D.byPlan[x.id]).filter(r=>r&&r.currentVersionId&&r.status==="drafted").length;
+  if(recs)h+='<div class="card" style="border-left:3px solid var(--voice)"><div class="card-title">'+recs+(recs===1?' scene needs':' scenes need')+' your review</div><div class="btn-row" style="margin-top:10px"><button class="btn ghost fit" data-do="gowrite">Open Write</button></div></div>';
+  return h}
 async function tabBody(n){
   const t=S.tab,P=h=>'<div class="section-pad">'+h+'</div>',tr=TIERS[n.autonomy||"guided"];
   if(t==="brief"){
@@ -1064,8 +1075,7 @@ async function tabBody(n){
       +'<ol class="bf-steps">'+STEPS.map((x,i)=>'<li class="bf-step'+(i<cur?" done":i===cur?" on":"")+'">'+x+'</li>').join("")+'</ol></div>'
       +'<div class="bf-h"><h2>Awaiting your direction'+((pend.length+pp+kbp)?'<span class="count-pill">'+(pend.length+pp+kbp)+'</span>':'')+'</h2>'+(pend.length>1?'<button class="btn ghost fit" data-do="apall">Approve all</button>':'')+'</div>'
       +(pp?'<div class="card" style="border-left:3px solid var(--voice)"><div class="card-title">'+pp+(pp===1?' plan item needs':' plan items need')+' your review</div><div class="btn-row" style="margin-top:10px"><button class="btn ghost fit" data-do="goplan">Open Plan</button></div></div>':'')+(pend.length?pend.map(propCard).join(""):(pp||kbp?'':'<p class="bf-note">Nothing waiting on you.</p>'))
-      +(kbp?'<div class="card" style="border-left:3px solid var(--voice)"><div class="card-title">'+kbp+(kbp===1?' knowledge item needs':' knowledge items need')+' your review</div><div class="btn-row" style="margin-top:10px"><button class="btn ghost fit" data-do="gocat" data-id="__kb">Open Knowledge</button></div></div>':'')+'<div class="bf-h"><h2>Story bible</h2><div style="display:flex;gap:8px">'+(pl.some(x=>x.layer===1&&x.status==="approved")?'<button class="btn ghost fit" data-do="bible">From plan</button>':'')+'<button class="btn '+(en.length||pend.length?"ghost":"primary")+' fit" data-do="ask">Ask for ideas</button></div></div>'
-      +'<div class="bf-grid">'+cats.map(k=>'<button class="bf-tile" data-do="gocat" data-id="'+k+'"><b>'+en.filter(e=>e.kind===k).length+'</b><span>'+catLabel(k)+'</span></button>').join("")+'</div>')}
+      +(kbp?'<div class="card" style="border-left:3px solid var(--voice)"><div class="card-title">'+kbp+(kbp===1?' knowledge item needs':' knowledge items need')+' your review</div><div class="btn-row" style="margin-top:10px"><button class="btn ghost fit" data-do="gocat" data-id="__kb">Open Knowledge</button></div></div>':'')+await homeMore(n)+'')}
   if(t==="ledger")return ledger(n);
   if(t==="plan")return planTab(n);
   if(t==="floor")return floorTab(n);
@@ -1076,10 +1086,10 @@ async function ledger(n){
   const cats=n.cats||CATS.map(c=>c[0]),ents=await dbBy("entities","novelId",n.id);
   if(S.cat==="__kb")return kbView(n);
   const kbN=(await dbBy("propositions","novelId",n.id)).filter(x=>x.status!=="rejected").length;
-  if(!S.cat)return '<div class="section-pad"><div class="card" data-do="cat" data-id="__kb" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px"><div><div class="card-title" style="margin:0">What characters know</div><div class="card-sub">True facts, beliefs and planned reveals</div></div><span class="count-pill">'+kbN+'</span></div>'+cats.map(k=>'<div class="card" data-do="cat" data-id="'+k+'" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px"><div class="card-title" style="margin:0">'+catLabel(k)+'</div><span class="count-pill">'+ents.filter(e=>e.kind===k).length+'</span></div>').join("")+'</div>';
+  if(!S.cat){const pl=await dbBy("plan","novelId",n.id),D=await floorData(n);return '<div class="section-pad"><div class="bf-h" style="margin-top:0"><h2>Story bible</h2><div style="display:flex;gap:8px">'+(pl.some(x=>x.layer===1&&x.status==="approved")?'<button class="btn ghost sm" data-do="bible">From plan</button>':'')+'<button class="btn ghost sm" data-do="ask">Ask for ideas</button></div></div><div class="card" data-do="cat" data-id="__kb" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px"><div><div class="card-title" style="margin:0">What characters know</div><div class="card-sub">True facts, beliefs and planned reveals</div></div><span class="count-pill">'+kbN+'</span></div>'+cats.map(k=>'<div class="card" data-do="cat" data-id="'+k+'" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px"><div class="card-title" style="margin:0">'+catLabel(k)+'</div><span class="count-pill">'+ents.filter(e=>e.kind===k).length+'</span></div>').join("")+await stateCard(n,D)+povCard(n,D)+'</div>'}
   const list=ents.filter(e=>e.kind===S.cat);
-  return '<div class="section-pad"><div class="lg-head"><button class="btn ghost fit" data-do="cat" data-id="">'+icon("arrowLeft",16)+'<span>Ledger</span></button><h2 class="lg-title">'+catLabel(S.cat)+'</h2><span class="count-pill">'+list.length+'</span></div>'
-    +(S.cat==="characters"?profBar(n,list):deepBar(S.cat,list))+(list.length?'<div class="fw-gallery">'+list.map(e=>'<div class="fw-gallery-card" data-do="ent" data-id="'+e.id+'"><div class="fw-gallery-fallback"><div class="fw-gallery-monogram">'+esc((e.name||"?").charAt(0).toUpperCase())+'</div></div><div class="fw-gallery-name">'+esc(e.name)+'</div>'+(isChar(e)?'<div class="field-hint" style="margin:2px 0 0;text-align:center">'+(profReady(e)?"Profile ready":profHas(e.profile)?"Profile proposed":"Profile needed")+'</div>':'')+'</div>').join("")+'</div>':'<div class="empty-state"><h3>Nothing here yet</h3><p>Tap + to add one, or ask Nemesis for ideas from the Brief tab.</p></div>')
+  return '<div class="section-pad"><div class="lg-head"><button class="btn ghost back-sm" data-do="cat" data-id="" aria-label="Back to Story">'+icon("arrowLeft",16)+'</button><h2 class="lg-title">'+catLabel(S.cat)+'</h2><span class="count-pill">'+list.length+'</span></div>'
+    +(S.cat==="characters"?profBar(n,list):deepBar(S.cat,list))+(list.length?'<div class="fw-gallery">'+list.map(e=>'<div class="fw-gallery-card" data-do="ent" data-id="'+e.id+'"><div class="fw-gallery-fallback"><div class="fw-gallery-monogram">'+esc((e.name||"?").charAt(0).toUpperCase())+'</div></div><div class="fw-gallery-name">'+esc(e.name)+'</div>'+(isChar(e)?'<div class="field-hint" style="margin:2px 0 0;text-align:center">'+(profReady(e)?"Profile ready":profHas(e.profile)?"Profile proposed":"Profile needed")+'</div>':'')+'</div>').join("")+'</div>':'<div class="empty-state"><h3>Nothing here yet</h3><p>Tap + to add one, or ask Nemesis for ideas from the Story tab.</p></div>')
     +'<button class="fab" data-do="newent" aria-label="Add entry" style="bottom:calc(var(--sab) + 84px)">'+icon("plus",19)+'</button></div>'}
 
 async function openEnt(id,cat){
@@ -1291,14 +1301,14 @@ function nodeCard(x,all){
   const kids=x.layer===4?act(all).filter(y=>y.layer===5&&y.parentId===x.id).length:0,lab=x.layer===4?"Chapter "+x.order:x.layer===2?cap(x.kind):"";
   return '<div class="card" data-do="node" data-id="'+x.id+'" style="cursor:pointer"><div style="display:flex;gap:8px;align-items:center;margin-bottom:4px;flex-wrap:wrap">'+stPill(x)+chPill(x)+'<span class="card-sub" style="margin:0">'+esc(lab)+(kids?(lab?" · ":"")+kids+(kids===1?" scene":" scenes"):"")+'</span></div><div class="card-title">'+esc(x.title)+'</div><div class="card-sub bf-clamp">'+esc(x.summary)+'</div>'
    +(x.status==="proposed"&&x.layer<4?'<div class="btn-row" style="margin-top:10px"><button class="btn primary" data-do="nodeok" data-id="'+x.id+'">Approve</button><button class="btn ghost" data-do="nodeno" data-id="'+x.id+'">Reject</button></div>':'')+'</div>'}
+function planCtl(n){const ap=n.planApproach||"ending",pc=pacingOf(n);return ''
+   +'<div class="bf-lab">Approach</div><div class="seg-control" id="apSeg" style="margin-bottom:10px"><button type="button" data-ap="ending" class="'+(ap==="ending"?"active":"")+'">Ending first</button><button type="button" data-ap="discovery" class="'+(ap==="discovery"?"active":"")+'">Discovery</button></div>'
+   +'<div class="bf-lab">Arcs and developments per run</div><div class="seg-control" id="adSeg" style="margin-bottom:6px">'+ADB.map(b=>'<button type="button" data-adb="'+b+'" class="'+(b===adbOf(n)?"active":"")+'">'+(b===0?"Many":b)+'</button>').join("")+'</div><div class="field-hint help" style="margin:0 0 12px">How many arcs or developments Nemesis proposes each time. One or three lets you review each before the story builds on it. Many proposes a whole set at once.</div>'+'<div class="bf-lab">Chapters per run</div><div class="seg-control" id="bcSeg" style="margin-bottom:6px">'+BATCHES.map(b=>'<button type="button" data-bc="'+b+'" class="'+(b===batchOf(n)?"active":"")+'">'+b+'</button>').join("")+'</div><div class="field-hint help" style="margin:0 0 12px">Each chapter is planned from the saved ones before it. A run stops early if a chapter needs your review'+((n.autonomy||"guided")==="handson"?". In Director-led every chapter needs your approval, so it plans one at a time":"")+'.</div>'}
 async function planTab(n){
   const all=await dbBy("plan","novelId",n.id),ns=act(all),st=stepOf(ns,n),ap=n.planApproach||"ending",pc=pacingOf(n);
   const pend=ns.filter(x=>x.status==="proposed"&&x.layer<5).length,planned=ns.filter(x=>x.layer===4).length,T=tgt(n);
   let h='<div class="bf-hero"><div class="bf-meta"><span class="pill canon" id="apPill">'+(ap==="ending"?"Ending first":"Discovery")+'</span><span class="pill neutral">'+cap(pc)+'</span>'+(pend?'<span class="pill voice">'+pend+' to review</span>':'')+'</div>'
    +'<div class="bf-prog"><div class="bf-prog-top"><span>'+planned+' of '+T+' chapters planned</span><span>'+wordsRange(n)[0]+' to '+wordsRange(n)[1]+' words each</span></div><div class="bf-bar"><i style="width:'+Math.min(100,Math.round(planned/T*100))+'%"></i></div>'+(planned>=T?'<p class="bf-note" style="margin:6px 0 0">Target reached. You can keep planning past it.</p>':'')+'</div>'
-   +'<div class="bf-lab">Approach</div><div class="seg-control" id="apSeg" style="margin-bottom:10px"><button type="button" data-ap="ending" class="'+(ap==="ending"?"active":"")+'">Ending first</button><button type="button" data-ap="discovery" class="'+(ap==="discovery"?"active":"")+'">Discovery</button></div>'
-   +'<div class="bf-lab">Pacing</div><div class="seg-control" id="pcSeg" style="margin-bottom:12px">'+PACES.map(x=>'<button type="button" data-pc="'+x[0]+'" class="'+(x[0]===pc?"active":"")+'">'+x[1]+'</button>').join("")+'</div>'
-   +'<div class="bf-lab">Arcs and developments per run</div><div class="seg-control" id="adSeg" style="margin-bottom:6px">'+ADB.map(b=>'<button type="button" data-adb="'+b+'" class="'+(b===adbOf(n)?"active":"")+'">'+(b===0?"Many":b)+'</button>').join("")+'</div><div class="field-hint help" style="margin:0 0 12px">How many arcs or developments Nemesis proposes each time. One or three lets you review each before the story builds on it. Many proposes a whole set at once.</div>'+'<div class="bf-lab">Chapters per run</div><div class="seg-control" id="bcSeg" style="margin-bottom:6px">'+BATCHES.map(b=>'<button type="button" data-bc="'+b+'" class="'+(b===batchOf(n)?"active":"")+'">'+b+'</button>').join("")+'</div><div class="field-hint help" style="margin:0 0 12px">Each chapter is planned from the saved ones before it. A run stops early if a chapter needs your review'+((n.autonomy||"guided")==="handson"?". In Director-led every chapter needs your approval, so it plans one at a time":"")+'.</div>'
    +(st.layer?'<p class="bf-concept" style="font-size:14px">'+(ns.length?"Next: "+st.label.toLowerCase()+".":"Nemesis turns your concept and approved story bible into a layered plan, one step at a time.")+'</p><button class="btn primary" data-do="planstep" style="width:100%;margin-top:12px">'+st.label+'</button>'+(ns.some(x=>x.layer===2&&x.status==="approved")&&!ns.some(x=>x.layer===2&&x.status==="proposed")&&st.layer!==2?'<button class="btn ghost" data-do="planarc" style="width:100%;margin-top:12px">Add another arc</button>':''):'<p class="bf-concept" style="font-size:14px">'+st.note+'</p>')+'</div>';
   for(let l=1;l<=4;l++){
     const L=ns.filter(x=>x.layer===l).sort((a,b)=>(a.order||0)-(b.order||0));if(!L.length)continue;
@@ -1329,6 +1339,8 @@ addEventListener("click",async e=>{
   if(d==="node")return openNode(id);
   if(d==="nodeok")return approveNodes([id]);
   if(d==="nodeno"||d==="rejectnode")return rejectNode(id);
+  if(d==="gostory"){S.tab="ledger";S.cat="";history.replaceState(S,"");return render()}
+  if(d==="gowrite"){S.tab="floor";history.replaceState(S,"");return render()}
   if(d==="goplan"){S.tab="plan";history.replaceState(S,"");return render()}
   if(d==="approveall"){const all=await dbBy("plan","novelId",S.novelId);return approveNodes(all.filter(x=>x.layer===+id&&x.status==="proposed").map(x=>x.id),"approve-all")}
   if(d==="chvalid")return busyBtn(t,"Checking...",()=>chrevalid(id));
@@ -1687,7 +1699,7 @@ function profBar(n,list){
   return '<div class="field-hint" style="margin:0 0 10px">'+(ending?"Ending first: each character needs an approved profile before their scenes are written. ":"Discovery: profiles fill in as you write. ")+ready+' of '+list.length+' ready.</div><div class="kb-actions"><button class="btn primary fit" data-do="profdraft">'+icon("sparkles",16)+' Develop profiles</button>'+(pend>0?'<button class="btn ghost fit" data-do="profok">Approve all ('+pend+')</button>':'')+(list.length?'<button class="btn ghost fit" data-dn="cast">'+icon("sparkles",16)+' Deepen the cast</button>':'')+'</div>'}
 const kbBtn=cv=>cv.stopped?'<button class="btn ghost fit" disabled>Plan covered</button>':'<button class="btn primary fit" data-do="kbdraft">'+icon("sparkles",16)+(cv.first?' Draft from plan':' Draft from '+cv.fresh.length+' new chapter'+(cv.fresh.length>1?'s':''))+'</button>';
 const kbHint=cv=>cv.stopped?'<div class="field-hint" style="margin:-6px 0 14px">Everything planned so far is covered, so Nemesis will not draft more. You can still add facts by hand. If you plan more chapters, it will offer to look at them.</div>':(cv.first?'':'<div class="field-hint" style="margin:-6px 0 14px">'+cv.fresh.length+' chapter'+(cv.fresh.length>1?'s were':' was')+' planned since the last pass. If they hold a secret or a reveal, track it before those scenes are written.</div>');
-const kbWriteHint=(n,D,nx)=>n.kbCovered!==undefined&&!n.kbCovered.includes(D.co[nx.parentId].id)?'<p class="bf-note" style="margin:8px 0 0">Chapter '+D.co[nx.parentId].order+' is new to Knowledge. If it holds a secret or a reveal, track it first (Ledger, What characters know). You can still write.</p>':"";
+const kbWriteHint=(n,D,nx)=>n.kbCovered!==undefined&&!n.kbCovered.includes(D.co[nx.parentId].id)?'<p class="bf-note" style="margin:8px 0 0">Chapter '+D.co[nx.parentId].order+' is new to Knowledge. If it holds a secret or a reveal, track it first (Story, What characters know). You can still write.</p>':"";
 addEventListener("click",e=>{const b=e.target.closest("#nnWR button,#nsWR button");if(!b)return;const box=b.parentElement,p=box.id.slice(0,2);[...box.children].forEach(x=>x.classList.toggle("on",x===b));$("#"+p+"WC").style.display=b.dataset.v==="custom"?"":"none"});
 
 /* ---------- M5: before-you-write checklist, chapter reader, manuscript export ---------- */
@@ -1727,7 +1739,7 @@ async function prepCast(n,auto){
   if(!auto){toast("The story bible and profiles are ready for you. Approve them in the checklist, then press write again.");return false}
   await approveAllProps();await approveProfiles();
   const n2=await dbGet("novels",n.id),D2=await floorData(n2),nx=nextOf(D2);
-  if(nx&&profMissing(D2.ents,nx).length){toast("Some characters still have no complete profile. Open Ledger, Characters.","error");return false}
+  if(nx&&profMissing(D2.ents,nx).length){toast("Some characters still have no complete profile. Open Story, Characters.","error");return false}
   return true}
 async function manuscript(n){
   const D=await floorData(n),chs=[],skipped=[];
@@ -1850,7 +1862,7 @@ async function floorTab(n){
    +(fr.on?'<p class="bf-concept" style="font-size:14px"><span class="spinner dark"></span> '+esc(fr.msg||"Working")+'</p><button class="btn ghost" data-do="floorstop" style="width:100%;margin-top:10px">Stop after this scene</button>'
     :nx?'<p class="bf-concept" style="font-size:14px">Next: chapter '+D.co[nx.parentId].order+', scene '+nx.order+': '+esc(nx.title)+'</p>'+kbWriteHint(n,D,nx)+(gt?'<p class="bf-note" style="margin:8px 0 0">'+esc(gt)+'</p>':'<button class="btn primary" data-do="floorgo" data-id="'+(tier==="auto"?"auto":"chapter")+'" style="width:100%;margin-top:12px">'+lab+'</button><button class="btn ghost" data-do="floorgo" data-id="scene" style="width:100%;margin-top:8px">Write one scene</button>')
     :'<p class="bf-concept" style="font-size:14px">Every approved scene is written.</p>')+'</div>';
-  h+=await queueCard(n,D);h+=await stateCard(n,D);h+=povCard(n,D);h+=msCard(D);
+  h+=await queueCard(n,D);h+=msCard(D);
   let chs=D.chs.filter(c=>D.list.some(s=>s.parentId===c.id&&D.byPlan[s.id]&&D.byPlan[s.id].currentVersionId)).sort((a,b)=>b.order-a.order);
   if(chs.length){const tot=chs.length,show=floorAll?chs:chs.slice(0,20);
     h+='<div class="bf-h"><h2>Written<span class="count-pill">'+tot+'</span></h2></div>'+show.map(c=>{
@@ -1956,7 +1968,7 @@ async function kbView(n){
     return'<div class="card" data-do="prop" data-id="'+p.id+'" style="cursor:pointer"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><span class="pill '+(p.status==="proposed"?"voice":"canon")+'">'+(p.status==="proposed"?"Proposed":"Approved")+'</span><span class="pill neutral">'+(({true:"True",false:"False",open:"Open"})[p.truth]||"Open")+'</span>'+(p.deceptive?'<span class="pill plum">Misdirection</span>':'')+'</div>'
      +'<div class="card-title" style="font-weight:500;font-size:14.5px">'+esc(p.text)+'</div><div class="card-sub">'+(p.plannedRevealChapter?"Reveal planned: chapter "+p.plannedRevealChapter:"No reveal planned")+" · "+(hn||"Nobody holds it yet")+'</div>'
      +(p.status==="proposed"?'<div class="btn-row"><button class="btn primary" data-do="kbok" data-id="'+p.id+'">Approve</button><button class="btn ghost" data-do="kbno" data-id="'+p.id+'">Reject</button></div>':'')+'</div>'};
-  return'<div class="section-pad"><div class="lg-head"><button class="btn ghost fit" data-do="cat" data-id="">'+icon("arrowLeft",16)+'<span>Ledger</span></button><h2 class="lg-title">Knowledge</h2><span class="count-pill">'+props.length+'</span></div>'
+  return'<div class="section-pad"><div class="lg-head"><button class="btn ghost back-sm" data-do="cat" data-id="" aria-label="Back to Story">'+icon("arrowLeft",16)+'</button><h2 class="lg-title">Knowledge</h2><span class="count-pill">'+props.length+'</span></div>'
    +'<div class="kb-actions">'+kbBtn(cv)+'<button class="btn ghost fit" data-do="kbadd">Add manually</button>'+(pend>1?'<button class="btn ghost fit" data-do="kbapall">Approve all ('+pend+')</button>':'')+'</div>'+kbHint(cv)
    +(props.length?props.map(card).join(""):'<div class="empty-state"><h3>Nothing tracked yet</h3><p>Scenes are checked only against approved facts. Draft some from your plan, or add one by hand.</p></div>')+'</div>'}
 
@@ -2879,7 +2891,7 @@ async function writtenLines(n,k){
 const DEVRULE=" deviation: compare what the scene actually does with the plan for it. level is none when it follows the plan, or only reorders, skips or replaces the possible moments; minor when it adds or changes things without changing what the plan sets up; major when it crosses the bounds or changes where the story is heading. what is one sentence naming the departure, empty when level is none. why is the reason inside the scene, empty if none. Skipping or reordering possible moments is never a departure. outcome: one sentence saying what actually changed by the end (a shift in situation, relationship, knowledge, pressure or mood), empty for a quiet scene.";
 const planForRecord=(s,rec)=>"\n\nThe plan for this scene (a direction, not a script):\n"+briefText(s)+(rec&&rec.beats&&arr0(rec.beats.list).length?"\nPossible moments that were offered:\n"+rec.beats.list.map((x,i)=>(i+1)+". "+x).join("\n"):"");
 /* ---------- Phase 4: Prose Intelligence. 14 separate dimensions, 5 presets, a code-measured check, examples. ---------- */
-const BUILD={tag:"ph4-b1",date:"28 Nov 2026",note:"Prose Intelligence, arcs and developments per run"};
+const BUILD={tag:"ui-b1",date:"28 Nov 2026",note:"Home, Story, Plan, Write layout"};
 const PROSE_NEW={syntax:[["simple","Simple"],["moderate","Moderate"],["complex","Complex"]],clauses:[["low","Low"],["balanced","Balanced"],["high","High"]],cadence:[["direct","Direct"],["varied","Varied"],["flowing","Flowing"],["deliberate","Deliberate"]],paragraphing:[["compact","Compact"],["balanced","Balanced"],["spacious","Spacious"]],subtext:[["explicit","Explicit"],["balanced","Balanced"],["implicit","Implicit"]],distance:[["close","Close"],["moderate","Moderate"],["distant","Distant"]],emotion:[["restrained","Restrained"],["balanced","Balanced"],["expressive","Expressive"]]};
 Object.assign(PSEG,PROSE_NEW);
 PSEG.rhythm=[["short","Short"],["mixed","Varied"],["long","Extended"]];
