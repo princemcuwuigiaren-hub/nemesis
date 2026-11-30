@@ -729,6 +729,45 @@ details.prAdv[open]>summary::after{content:"\2212"}
 .qa-row .icon{flex:0 0 auto;color:var(--text)}
 .field .ask-sw{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600;color:var(--text);min-height:44px}.field .ask-sw input{width:22px;height:22px}
 .qa-md{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--border-soft);border-radius:14px;padding:12px 14px;margin-bottom:8px;min-height:56px;color:var(--text)}.qa-md.on{border-color:var(--canon)}.qa-md b{font:700 16px var(--font-display)}.qa-md span{font-size:13px;color:var(--text-muted)}
+.sheet.scw{max-width:720px;height:100vh;height:100dvh;max-height:100dvh;border-radius:0;padding-top:0}
+@media (min-width:900px) and (hover:hover) and (pointer:fine){.sheet.scw{height:auto;max-height:min(92dvh,900px);border-radius:22px}}
+.scw-top{position:sticky;top:0;z-index:3;background:var(--bg);margin:0 -20px 12px;padding:10px 20px 0;border-bottom:1px solid var(--border-soft)}
+.scw-bar .back-sm,.ms-dhead .back-sm{min-width:44px;min-height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.scw-bar{display:flex;align-items:center;gap:10px}.scw-bar h2{flex:1;margin:0!important;font-size:18px!important;min-width:0}
+.scw-meta{display:flex;gap:8px;align-items:center;margin:6px 0 4px;flex-wrap:wrap}
+.scw-tabs{display:flex;gap:4px;margin-top:4px}
+.scw-tabs button{flex:1;min-height:46px;background:transparent;border:0;border-bottom:3px solid transparent;color:var(--text-muted);font-weight:600;font-size:15px;font-family:inherit;border-radius:0;display:inline-flex;justify-content:center;align-items:center;gap:6px}
+.scw-tabs button.active{color:var(--voice);border-bottom-color:var(--voice)}
+.scw-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;padding:8px 14px;margin:0 0 10px;border:1.5px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);font-family:inherit;font-size:14.5px;font-weight:600;text-align:left}
+.scw-act{position:sticky;bottom:0;z-index:2;background:var(--bg);display:flex;gap:8px;padding:10px 0 calc(var(--sab) + 6px);margin-top:12px;border-top:1px solid var(--border-soft)}
+.scw-act .btn{flex:1;min-height:48px;margin:0}
+.scw-more{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.scw-more .btn{width:auto;flex:1 1 auto;min-height:44px;margin:0}
+.sheet.scw textarea#scT{min-height:44vh;min-height:44dvh}
+.ms-dw{position:fixed;inset:0;z-index:70}.ms-scrim{position:absolute;inset:0;background:rgba(20,17,10,.45)}
+.ms-drawer{position:absolute;left:0;top:0;bottom:0;width:min(86vw,340px);background:var(--bg);box-shadow:var(--shadow-lg);display:flex;flex-direction:column;animation:drIn .2s ease both}
+@keyframes drIn{from{transform:translateX(-24px);opacity:.6}to{transform:none;opacity:1}}
+.ms-dhead{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 8px}.ms-dhead h3{margin:0;font-family:var(--font-display);font-size:20px}
+.ms-dbody{overflow-y:auto;padding:0 8px calc(var(--sab) + 16px)}
+.ms-dch{padding:14px 10px 6px;font-weight:700;font-size:12.5px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}.ms-dch span{display:block;text-transform:none;letter-spacing:0;font-size:14px;color:var(--text);font-weight:600}
+.ms-dsc{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 10px;border:0;border-radius:12px;background:transparent;text-align:left;color:var(--text);font-family:inherit;font-size:15px}.ms-dsc.on{background:var(--border-soft);font-weight:700}.ms-dsc.dim{color:var(--text-muted)}.ms-dt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ms-n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--border-soft);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.ms-tog{display:flex;align-items:center;gap:6px;min-height:44px;margin-top:8px;padding:0 4px;background:transparent;border:0;color:var(--text-muted);font-family:inherit;font-size:14px;font-weight:600}
+.ms-tog .icon{transition:transform .15s}.ms-tog[aria-expanded=true] .icon{transform:rotate(180deg)}
+.ms-rows{border-top:1px solid var(--border-soft)}
+.ms-row{display:flex;align-items:center;gap:10px;min-height:54px;padding:6px 0;border-bottom:1px solid var(--border-soft);cursor:pointer}.ms-row:last-child{border-bottom:0}.ms-row.dim{opacity:.7}
+.ms-rt{flex:1;min-width:0}.ms-rt b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ms-rt span{font-size:12.5px;color:var(--text-muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scw-act[hidden]{display:none}
+.hz-run{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.hz-run .btn{flex:1 1 auto;width:auto;min-height:46px;margin:0}
+.scw-tabs.hz-sub{margin:0 0 6px}.scw-tabs.hz-sub button{min-height:44px;font-size:14.5px}
+.hz-card{border:1.5px solid var(--border);border-radius:14px;padding:12px;margin:10px 0;background:var(--surface)}.hz-card.done{background:transparent;border-color:var(--border-soft)}
+.hz-head{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.hz-q{font-size:15.5px;line-height:1.5;padding:8px 10px;border-radius:10px;background:var(--border-soft)}.hz-r{font-size:15.5px;line-height:1.5;padding:8px 10px;border-radius:10px;border:1.5px solid var(--canon)}
+.hz-arrow{font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;margin:6px 2px 4px}
+.hz-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}.hz-act .btn{flex:1 1 auto;width:auto;min-height:44px;margin:0}
+.hz-opts{display:flex;flex-direction:column;gap:8px;margin-top:8px}.hz-opts .btn{width:100%;min-height:44px;text-align:left;justify-content:flex-start;margin:0}
+.hz-sec{margin:18px 2px 4px;font-weight:700;font-size:12.5px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
+.hz-det{margin-top:14px}.hz-det summary{min-height:44px;display:flex;align-items:center;color:var(--text-muted);font-weight:600;font-size:14px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -737,6 +776,7 @@ details.prAdv[open]>summary::after{content:"\2212"}
 <div class="sheet-backdrop" id="sheetBackdrop"><div class="sheet" id="sheetContent" role="dialog" aria-modal="true"></div></div>
 <div class="confirm-backdrop" id="confirmBackdrop"><div class="confirm-dialog" id="confirmDialog" role="dialog" aria-modal="true"></div></div>
 <script>
+addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("msDrawer")){e.stopPropagation();msDrawerClose()}},true);
 /* PROJECT NOTE (Nemesis, single file)
    Done: M0 foundation (nemesis_db, Gemini adapter, backup). M1 Canon library, new-novel sheet, Ledger entries, AI proposals. M2 layered Plan with tier-gated approval and reject impact. M2.1 scope controls (target length, words per chapter, pacing). M3 prose preferences, story bible from the plan, Floor scene writing with versions and checks.
    M4: Knowledge ledger (facts plus who holds each one; approved facts only; the Writer is told what each character knows and what stays hidden; every scene is checked for early reveals and characters acting on things they never learned; knowledge rows follow approved scenes only). Repetition guard (the previous scene's ending and the chapter's earlier summaries go to the Writer; a code overlap check triggers one automatic rewrite, then a flag; the planner is told scenes in a chapter must differ). Checkpoint and resume (jobs_local). Button spacing fixes.
@@ -1061,7 +1101,7 @@ async function render(){
   if(sk===lastScroll)[...a.querySelectorAll(SCR)].forEach((e,i)=>{e.scrollTop=sc[i]||0});
   lastScroll=sk}
 function nav(p){S=Object.assign({},S,p);history.pushState(S,"");render()}
-addEventListener("popstate",e=>{$("#sheetBackdrop").classList.remove("active");$("#confirmBackdrop").classList.remove("active");S=e.state?(e.state.sheet?S:e.state):{screen:"lib",novelId:null,tab:"brief"};render()});
+addEventListener("popstate",e=>{msDrawerClose();$("#sheetBackdrop").classList.remove("active");$("#confirmBackdrop").classList.remove("active");S=e.state?(e.state.sheet?S:e.state):{screen:"lib",novelId:null,tab:"brief"};render()});
 addEventListener("click",e=>{
   const t=e.target.closest("[data-novel],[data-tab],[data-act]");if(!t)return;
   if(t.dataset.novel)return nav({screen:"ws",novelId:t.dataset.novel,tab:"brief"});
@@ -1072,7 +1112,7 @@ addEventListener("click",e=>{
 /* ---------- Sheets, dialogs, M1 (Canon behaviour, tailored for Nemesis) ---------- */
 const $$=s=>[...document.querySelectorAll(s)];
 function openSheet(h){
-  $("#sheetContent").innerHTML=h;$("#sheetBackdrop").classList.add("active");
+  $("#sheetContent").classList.remove("scw");$("#sheetContent").innerHTML=h;$("#sheetBackdrop").classList.add("active");
   const st=Object.assign({},S,{sheet:1});
   history.state&&history.state.sheet?history.replaceState(st,""):history.pushState(st,"");
   const hh=$("#sheetContent h2");$("#sheetContent").setAttribute("aria-label",hh?hh.textContent:"Dialog");const f=$("#sheetContent [data-autofocus]")||$("#sheetContent input,#sheetContent button");if(f)f.focus()}
@@ -1418,13 +1458,13 @@ const AVOID0=["a testament to","couldn't help but","could not help but","shiver 
 const PSEG={pov:[["first","First person"],["third","Third limited"],["omni","Omniscient"]],tense:[["past","Past"],["present","Present"]],rhythm:[["short","Short"],["mixed","Mixed"],["long","Long"]],dialogue:[["sparse","Sparse"],["balanced","Balanced"],["heavy","Heavy"]],density:[["lean","Lean"],["balanced","Balanced"],["rich","Rich"]],monologue:[["rare","Rare"],["moderate","Moderate"],["frequent","Frequent"]],figurative:[["sparse","Sparse"],["moderate","Moderate"],["rich","Rich"]],register:[["plain","Plain"],["natural","Natural"],["literary","Literary"]]};
 const PLAB={pov:"Point of view",tense:"Tense",rhythm:"Sentence rhythm",dialogue:"Dialogue",density:"Description",monologue:"Inner thoughts",figurative:"Figurative language",register:"Language level"};
 const PDEF={pov:"third",tense:"past",rhythm:"mixed",dialogue:"balanced",density:"balanced",monologue:"moderate",figurative:"moderate",register:"natural"};
-const proseOf=n=>{const q=(n&&n.prose)||{},o=Object.assign({},PDEF,{povMain:"",povSecond:"",notes:"",tone:"",narr:"",avoid:AVOID0.slice()},q);delete o.voiceSample;delete o.voiceGuide;if(n&&n.prose&&q.preset===undefined)o.preset="custom";return o};
+const proseOf=n=>{const q=(n&&n.prose)||{},o=Object.assign({},PDEF,{povMain:"",povSecond:"",notes:"",tone:"",narr:"",review:true,avoid:AVOID0.slice()},q);delete o.voiceSample;delete o.voiceGuide;if(n&&n.prose&&q.preset===undefined)o.preset="custom";return o};
 const wc=t=>(String(t||"").trim().match(/\S+/g)||[]).length;
 const segH=(k,cur)=>'<div class="field"><label>'+PLAB[k]+'</label><div class="seg-control" data-pk="'+k+'">'+PSEG[k].map(x=>'<button type="button" data-v="'+x[0]+'"'+(x[0]===cur?' class="active"':'')+'>'+x[1]+'</button>').join("")+'</div></div>';
 const PRLIM=600;
 function readProse(){
   const p={};$$("[data-pk]").forEach(b=>{const a=b.querySelector(".active");p[b.dataset.pk]=a?a.dataset.v:PDEF[b.dataset.pk]});
-  p.notes=$("#prN").value.trim();p.tone=$("#prT").value.trim();p.narr=$("#prNv").value.trim();p.povMain=$("#prV")?$("#prV").value.trim().slice(0,60):"";p.povSecond=$("#prV2")?$("#prV2").value.trim().slice(0,60):"";
+  p.review=$("#prRv")?$("#prRv").checked:true;p.notes=$("#prN").value.trim();p.tone=$("#prT").value.trim();p.narr=$("#prNv").value.trim();p.povMain=$("#prV")?$("#prV").value.trim().slice(0,60):"";p.povSecond=$("#prV2")?$("#prV2").value.trim().slice(0,60):"";
   p.preset=presetOf(p);
   p.avoid=[...new Set($("#prA").value.split("\n").map(x=>x.trim()).filter(Boolean))];
   if(p.tone.length>PRLIM||p.narr.length>PRLIM||p.notes.length>PRLIM){toast("Each of the three text boxes allows "+PRLIM+" characters.");return null}
@@ -1534,7 +1574,7 @@ function kbTells(K,text){
   return out}
 const leakKey=l=>l.kind+"|"+l.propId+"|"+(l.who||"")+"|"+clip(l.detail,40);
 const dedupeLeaks=a=>{const s=new Set();return a.filter(l=>{const k=leakKey(l);if(s.has(k))return false;s.add(k);return true})};
-const issuesOf=q=>{q=q||{};const dm=new Set(q.dismissed||[]);return arr0(q.leaks).filter(l=>!dm.has(leakKey(l))).length+(q.repeat||q.repeatsEarlier?1:0)+arr0(q.continuity).filter(c=>c.kind==="error"&&!dm.has(contKey(c))).length+(q.pov&&q.pov.off&&!dm.has("pov")?1:0)};
+const issuesOf=q=>{q=q||{};const dm=new Set(q.dismissed||[]);return arr0(q.leaks).filter(l=>!dm.has(leakKey(l))).length+(q.repeat||q.repeatsEarlier?1:0)+arr0(q.continuity).filter(c=>c.kind==="error"&&!dm.has(contKey(c))).length+(q.pov&&q.pov.off&&!dm.has("pov")?1:0)+peLive(q,dm).filter(f=>f.sev==="serious").length};
 /* knowledge rows follow written scenes (drafts included, marked draft): rewrite this scene's rows from its current check */
 async function syncKnowledge(rec){
   const all=await dbAll("knowledge"),ops=all.filter(k=>k.sceneId===rec.planId).map(k=>["del","knowledge",k.id]);
@@ -1578,22 +1618,215 @@ async function writeScene(n,D,s,note,auto){
   try{dr=await draftScene(n,D,s,note,X)}catch(e){await dbDel("jobs_local",jid);throw e}
   await job({step:"written",text:dr.text,model:dr.model,W:dr.W,rep:dr.rep,beats:dr.beats||null});
   return finishScene(n,D,s,X,dr,note,auto)}
+/* ---------- Stage 3: prose evaluator, severity tiers, targeted revision ---------- */
+const SYS_E="You are a prose editor judging a scene against the style the author chose, not against your own taste. Quote the text as evidence for everything you report. Return only the JSON asked for.";
+const PE_DIMS={pov:"point of view and tense",register:"language level and vocabulary",rhythm:"sentence length, syntax, clause density and cadence",paragraphing:"paragraphing",density:"description",figurative:"figurative language",monologue:"inner thoughts",dialogue:"dialogue",subtext:"subtext",distance:"narrative distance",emotion:"emotional expression",tone:"tone, narrative preferences or additional instructions",craft:"repeated templates, stock phrases or explained feelings"};
+const PE_SEV=["minor","drift","serious"],PE_CAP=2,PE_MAX=8;
+const evNorm=t=>String(t||"").toLowerCase().replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g," ").trim();
+const peKey=f=>"pe:"+f.dim+":"+evNorm(f.evidence).slice(0,40);
+const peLive=(q,dm)=>arr0(q&&q.prose&&q.prose.findings).filter(f=>f.verified&&!f.intentional&&!(dm&&dm.has(peKey(f))));
+const peAct=(ev,dm)=>peLive({prose:ev},dm).filter(f=>f.sev==="drift"||f.sev==="serious");
+const peScore=ev=>peAct(ev).reduce((a,f)=>a+(f.sev==="serious"?3:1),0);
+const peSerious=ev=>peAct(ev).filter(f=>f.sev==="serious").length;
+function peMetricText(m){
+  if(!m||m.words<60)return"(the scene is too short to measure)";
+  return["words "+m.words,"sentences "+m.sentences,"average sentence "+m.avgSentence+" words","median sentence "+m.medianSentence,"share of sentences 30 words or longer "+m.longShare+"%","share of sentences 6 words or shorter "+m.shortShare+"%","clause breaks per sentence "+m.clausesPerSentence,"paragraphs "+m.paragraphs+", average "+m.avgParagraph+" words","dialogue share "+m.dialogueShare+"% of words","most common sentence opener \""+m.topOpener+"\" ("+m.topOpenerShare+"% of sentences)","figures of speech per 1000 words "+m.figuresPer1000].join("; ")}
+async function evalProse(n,text,vp,pace){
+  const p=proseOf(n),m=proseMetrics(text);
+  try{
+    const r=await generateJson("Task: Evaluate the prose.\nThe author's chosen style. Judge the scene against this and nothing else:\n"+proseBlock(p,pace||"balanced",vp)
+     +"\n\nMeasurements calculated by code. They are evidence to weigh, never verdicts: a number alone does not make something a problem, and a number that fits the chosen style is not a problem even when it looks unusual.\n"+peMetricText(m)
+     +"\n\nScene text:\n"+clip(text,9000)
+     +"\n\nList the places where the prose departs from the author's chosen settings, tone, narrative preferences or additional instructions. Return JSON: {\"findings\":[{\"dim\":\"one of "+Object.keys(PE_DIMS).join(", ")+"\",\"severity\":\"minor or drift or serious\",\"intentional\":false,\"what\":\"one sentence naming the departure\",\"evidence\":\"an exact quote of at most 25 words copied from the scene text\",\"fix\":\"one short sentence saying what to change in that passage\"}]}"
+     +"\nRules: Judge each dimension against its own setting only, and never blame one dimension for another's setting. Every finding needs an exact quote from the scene as evidence; a finding without one is not allowed. If a departure is deliberate and fits the moment or the author's chosen style (for example a long sentence under an Extended or Complex setting, a short blunt line at a climax, or a figure of speech under a Frequent setting), include it with intentional set to true, and at most three of those. minor is a single instance with little effect on reading. drift is a pattern across several passages, or one clear departure that moves the scene away from the chosen style. serious means the scene as a whole contradicts a chosen setting, the point of view or the tense. Do not judge plot, facts or continuity: other checks do that. At most "+PE_MAX+" findings, and an empty list when the scene follows the chosen style.",
+     {system:SYS_E,tries:1,timeoutMs:60000});
+    const d=r.data||{};if(!Array.isArray(d.findings))return{ok:false,findings:[],metrics:m};
+    const T=evNorm(text),fs=d.findings.slice(0,PE_MAX).map(f=>{f=f||{};const dim=PE_DIMS[f.dim]?f.dim:"craft",ev=clip(String(f.evidence||""),240),sv=PE_SEV.includes(String(f.severity).toLowerCase())?String(f.severity).toLowerCase():"minor";
+      return{dim,label:PE_DIMS[dim],sev:sv,intentional:f.intentional===true,what:clip(String(f.what||""),240),evidence:ev,fix:clip(String(f.fix||""),200),verified:evNorm(ev).length>=6&&T.includes(evNorm(ev))}}).filter(f=>has(f.what));
+    return{ok:true,findings:fs,metrics:m}
+  }catch(e){return{ok:false,findings:[],metrics:m}}}
+/* integrity: a revision may change style, never the story. Pure code. */
+function peSents(t){return String(t||"").split(/(?<=[.!?…"”])\s+/).map(x=>x.trim()).filter(x=>wc(x)>=3)}
+function peIntegrity(orig,rev,acts){
+  const why=[],wo=wc(orig),wr=wc(rev);
+  if(wr<wo*.75||wr>wo*1.25)why.push("the length changed too much ("+wo+" to "+wr+" words)");
+  const names=[...new Set((String(orig).match(/(?<=[a-z,;]\s)[A-Z][a-zA-Z'’-]{2,}/g)||[]))].filter(x=>!/^(The|And|But|Then|When|She|He|They|His|Her|It|Its|That|This|There|What|Who|Why|How|Not|Now)$/.test(x));
+  const lost=names.filter(x=>!new RegExp("(^|[^A-Za-z])"+x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($|[^A-Za-z])").test(rev));
+  if(lost.length)why.push("names were lost: "+lost.slice(0,4).join(", "));
+  const nums=[...new Set(String(orig).match(/\b\d[\d,.]*\b/g)||[])].filter(x=>!String(rev).includes(x));
+  if(nums.length)why.push("numbers were lost: "+nums.slice(0,4).join(", "));
+  const ex=arr0(acts).filter(f=>f.dim==="dialogue").map(f=>evNorm(f.evidence)).filter(Boolean),
+   dq=[...String(orig).matchAll(/["\u201c]([^"\u201d]{2,600})["\u201d]/g)].map(m=>m[1].trim()).filter(x=>!ex.some(e=>evNorm(x).includes(e)||e.includes(evNorm(x))));
+  if(dq.length){const keep=dq.filter(x=>String(rev).includes(x)).length/dq.length;if(keep<.8)why.push("too many lines of dialogue were changed ("+Math.round(keep*100)+"% kept)")}
+  const so=peSents(orig);if(so.length>=4){const kept=so.filter(x=>String(rev).includes(x)).length/so.length;if(kept<.5)why.push("too much was rewritten ("+Math.round(kept*100)+"% of sentences untouched)")}
+  return{ok:!why.length,why}}
+async function peRevise(n,text,acts,vp,pace){
+  const p=proseOf(n),list=acts.map((f,i)=>(i+1)+". Quote: \""+f.evidence+"\"\n   Problem ("+f.label+", "+f.sev+"): "+f.what+(has(f.fix)?"\n   Change: "+f.fix:"")).join("\n");
+  const r=await generate("Task: Revise the passages.\nChange ONLY the passages quoted below so that they follow the author's settings. Every other sentence must stay exactly as written, word for word. Keep every event, fact, name, number and object, the meaning of every line of dialogue, the point of view, the tense and roughly the same length. Do not add new material.\n\nPassages to change:\n"+list+"\n\nReturn the full scene text only, with no notes.\n\nScene:\n"+text,{system:SYS_W+"\n\n"+proseBlock(p,pace||"balanced",vp),temperature:.4,timeoutMs:90000});
+  return r.text.trim()}
+/* up to PE_CAP attempts. Each is checked by code for integrity, then judged again. A revision is kept only if it leaves fewer or milder problems and adds no serious one. */
+async function peLoop(n,text,ev,vp,pace){
+  let cur=text,e=ev;const at=[];
+  for(let i=0;i<PE_CAP;i++){
+    const acts=peAct(e);if(!acts.length)break;
+    let nt;try{nt=await peRevise(n,cur,acts,vp,pace)}catch(x){at.push({n:i+1,result:"error",why:"Gemini did not answer"});break}
+    if(wc(nt)<wc(cur)*.5){at.push({n:i+1,result:"rejected",why:"the reply was cut off"});continue}
+    const ig=peIntegrity(cur,nt,acts);if(!ig.ok){at.push({n:i+1,result:"rejected",why:ig.why.join("; ")});continue}
+    const e2=await evalProse(n,nt,vp,pace);if(!e2.ok){at.push({n:i+1,result:"unchecked",why:"the revised text could not be judged"});break}
+    if(peScore(e2)<peScore(e)&&peSerious(e2)<=peSerious(e)){at.push({n:i+1,result:"kept",why:""});cur=nt;e=e2}
+    else at.push({n:i+1,result:"worse",why:"it did not reduce the problems"})}
+  return{text:cur,ev:e,attempts:at,changed:cur!==text}}
+const peStore=(ev,lp)=>ev&&ev.ok?{ran:true,findings:ev.findings,attempts:lp?lp.attempts:[],revised:!!(lp&&lp.changed),at:Date.now()}:{ran:false,failed:!!ev};
+/* ---------- Humanizer H1: a working copy you direct, one Prose Check engine, findings you can act on ---------- */
+const SYS_H="You are a line editor helping an author make an AI-drafted scene read like natural, human fiction. You protect the meaning, the characters and the purpose of the scene, and you change only the wording. You judge every habit in its context: a phrase or device that works in its place is left alone. Return only the JSON asked for.";
+const HZ_CATS={prefs:"Your prose preferences",habit:"Stylistic habit",dialogue:"Dialogue",pacing:"Pacing and clarity",word:"Word choice",voice:"Character voice",excess:"Excess"};
+const HZ_PAT=[
+ ["\\b(?:heart|pulse)\\s+(?:hammer|pound|rac|thunder|drum|skipp?|stutter)\\w*","body cliche"],["\\bjaw\\s+(?:tighten|clench|lock|set|flex)\\w*","body cliche"],["\\bknuckles\\s+(?:white|whiten)\\w*","body cliche"],
+ ["\\bbreath\\s+(?:she|he|they|I)\\s+(?:didn['\u2019]t|did not)\\s+know","stock phrase"],["\\bsomething\\s+(?:shifted|changed|stirred|broke|snapped|flickered)\\b","vague shift"],
+ ["\\b(?:a\\s+)?(?:mixture|mix|flicker|flash|wave|pang|ghost|hint|trace)\\s+of\\b","stock phrase"],["\\bcouldn['\u2019]t\\s+help\\s+but\\b","stock phrase"],["\\bfor\\s+a\\s+(?:long\\s+)?(?:moment|beat|heartbeat)\\b","stalling beat"],
+ ["\\b(?:silence|air|room|quiet)\\s+(?:was|felt|hung|grew|stretched)\\b[^.!?]{0,40}\\b(?:heavy|thick|charged|electric|deafening|oppressive)","atmosphere cliche"],["\\bshiver\\s+(?:ran|crept|went|raced)\\s+(?:down|up)","body cliche"],
+ ["\\bin\\s+that\\s+moment\\b","stalling beat"],["\\bnot\\s+(?:just|merely|only)\\b[^.!?]{0,50}\\bbut\\b","contrast template"],["\\bwith\\s+a\\s+(?:soft|slight|small|quiet|faint|wry|sad|bitter|tight|thin)\\s+(?:smile|sigh|nod|laugh|chuckle)","stock gesture"],
+ ["\\b(?:eyes|gaze)\\s+(?:met|locked|flicked|darted|narrowed)\\b","stock gesture"],["\\bthe\\s+weight\\s+of\\b","abstract weight"],["\\b(?:like|as)\\s+(?:a|an)\\s+(?:shroud|drum|wounded|caged|predator|ghost)\\b","stock simile"]];
+function hzSentences(t){return String(t||"").split(/(?<=[.!?\u2026"\u201d])\s+/).map(x=>x.trim()).filter(Boolean)}
+function hzCandidates(text,avoid){
+  const out=[],S=hzSentences(text),seen=new Set(),cl=x=>clip(x,200),add=(q,kind,sent)=>{const k=kind+"|"+q;if(seen.has(k)||out.length>=36)return;seen.add(k);out.push("- "+kind+": \""+q+"\""+(sent&&sent!==q?" (sentence: \""+cl(sent)+"\")":""))};
+  HZ_PAT.forEach(([re,kind])=>{let m;const R=new RegExp(re,"gi");while((m=R.exec(text))){const sent=S.find(x=>x.includes(m[0]));add(m[0],kind,sent)}});
+  arr0(avoid).forEach(ph=>{const q=String(ph||"").trim();if(!q)return;const i=text.toLowerCase().indexOf(q.toLowerCase());if(i>=0)add(text.slice(i,i+q.length),"on the author's avoid-list",S.find(x=>x.toLowerCase().includes(q.toLowerCase())))});
+  let run=1;for(let i=1;i<S.length;i++){const a=S[i-1].split(/\s+/)[0].toLowerCase(),b=S[i].split(/\s+/)[0].toLowerCase();run=a===b?run+1:1;if(run>=3){add(clip(S[i],60),"third sentence in a row starting with \""+b+"\"",S[i])}}
+  String(text).split(/\n+/).forEach(p=>{const n=(p.match(/\b(?:like\s+(?:a|an|the)|as\s+(?:if|though))\b/gi)||[]).length;if(n>=2)add(clip(p,70),"paragraph with "+n+" similes",null)});
+  if(S.length>3){const last=S[S.length-1];add(last,"closing line (check whether it explains or sums up)",null)}
+  return out}
+const hzH=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return String(h)};
+const hzParas=t=>String(t||"").split(/\n+/).map(x=>x.trim()).filter(Boolean);
+const hzKey=(q,c)=>"hz:"+evNorm(q).slice(0,50);
+/* find the quote in the text, tolerant of curly quotes, and return the exact stretch as written */
+function hzFind(text,quote){
+  const f=s=>String(s).replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"'),T=f(text),Q=f(quote).trim();if(Q.length<4)return null;
+  let i=T.indexOf(Q);if(i<0)return null;let n=0,j=-1;while((j=T.indexOf(Q,j+1))>=0)n++;
+  return{exact:String(text).slice(i,i+Q.length),at:i,occ:n}}
+function hzMake(f,text,src){
+  f=f||{};const hit=hzFind(text,f.quote);if(!hit)return null;
+  const cat=HZ_CATS[f.cat]?f.cat:"habit",rep=typeof f.replacement==="string"?f.replacement.replace(/\u2014/g,","):null,instr=clip(String(f.instruction||""),200),
+   opts=arr0(f.options).map(x=>String(x).replace(/\u2014/g,",")).filter(x=>x&&x!==rep&&x!==hit.exact&&wc(x)<=40).slice(0,3),sev=PE_SEV.includes(String(f.sev).toLowerCase())?String(f.sev).toLowerCase():"minor";
+  if(rep===null&&!has(instr))return null;
+  return{id:uid(),dim:"prose",cat,quote:hit.exact,rep,instr,opts,why:clip(String(f.why||f.what||""),360),sev,occ:hit.occ,safe:f.safe===true&&rep!==null&&hit.occ===1&&wc(hit.exact)<=12&&cat!=="dialogue"&&wc(rep)<=24,status:"open",src:src||"ai",key:hzKey(hit.exact,cat)}}
+function hzNewCopy(rec,cur,keep){
+  const seeded=arr0(cur.qa&&cur.qa.prose&&cur.qa.prose.findings).filter(f=>f.verified&&!f.intentional&&!arr0(cur.qa.dismissed).includes(peKey(f))).map(f=>hzMake({cat:"prefs",quote:f.evidence,instruction:f.fix||"Change this passage so it follows your settings.",why:f.what,sev:f.sev},cur.text,"review")).filter(Boolean);
+  const kk=new Set(arr0(keep).map(x=>x.key));
+  return{base:cur.id,text:cur.text,findings:arr0(keep).concat(seeded.filter(x=>!kk.has(x.key))),fine:[],checked:[],at:0,snap:null,pending:false}}
+const hzGet=(rec,cur)=>rec.hz&&rec.hz.base===cur.id?rec.hz:null;
+function hzSync(hz){
+  hz.findings.forEach(f=>{
+    if(f.status==="open"&&!hz.text.includes(f.quote))f.status="outdated";
+    if(f.status==="outdated"&&hz.text.includes(f.quote))f.status="open";
+    if(f.status==="applied"&&f.to!==undefined&&f.to!==""&&!hz.text.includes(f.to))f.stale=true;else if(f.status==="applied")f.stale=false});
+  return hz}
+function hzSplice(text,from,to){
+  const hit=hzFind(text,from);if(!hit)return null;let a=hit.at,b=hit.at+hit.exact.length,mid=to;
+  if(mid===""){if(text[a-1]===" "&&(text[b]===" "||/[.,;!?]/.test(text[b]||""))){a--;}}
+  return{text:text.slice(0,a)+mid+text.slice(b),from:hit.exact}}
+function hzApply(hz,f,rep){
+  const r=hzSplice(hz.text,f.quote,rep);if(!r)return false;
+  hz.text=r.text;f.status="applied";f.from=f.quote;f.to=rep;f.stale=false;return true}
+function hzUndo(hz,f){
+  if(f.to===""){toast("A removed passage cannot be put back automatically. Use Edit working copy or Reset.");return false}
+  const r=hzSplice(hz.text,f.to,f.from);if(!r){toast("The text around it has changed, so this cannot be undone here.");return false}
+  hz.text=r.text;f.status="open";f.stale=false;return true}
+const hzUi=new Map(),hzSub={v:"findings"};
+const HZ_OPEN=f=>f.status==="open";
+function hzCard(f,hz){
+  const u=hzUi.get(f.id)||{},q=esc(f.quote),sevCls=f.sev==="serious"?" voice":"";
+  const head='<div class="hz-head"><span class="pill">'+esc(HZ_CATS[f.cat])+'</span><span class="pill'+sevCls+'">'+esc(f.sev)+'</span>'+(f.src==="review"?'<span class="field-hint" style="margin:0">from the review</span>':'')+(f.occ>1?'<span class="field-hint" style="margin:0">appears '+f.occ+' times</span>':'')+'</div>';
+  if(f.status==="applied")return'<div class="hz-card done">'+head+'<div class="hz-q">'+esc(f.from)+'</div><div class="hz-arrow">now reads</div><div class="hz-r">'+esc(f.to===""?"(removed)":f.to)+'</div><div class="hz-act"><span class="field-hint" style="margin:0;flex:1">Applied to the working copy.</span><button class="btn ghost" data-do="hzundo" data-id="'+f.id+'"'+(f.stale?" disabled":"")+'>Undo</button></div></div>';
+  if(f.status==="kept")return'<div class="hz-card done">'+head+'<div class="hz-q">'+q+'</div><div class="hz-act"><span class="field-hint" style="margin:0;flex:1">Kept as is. It will not be raised again.</span><button class="btn ghost" data-do="hzreopen" data-id="'+f.id+'">Raise again</button></div></div>';
+  let h='<div class="hz-card">'+head+'<div class="hz-q">'+q+'</div>';
+  if(f.rep!==null)h+='<div class="hz-arrow">suggested</div><div class="hz-r">'+esc(f.rep===""?"(remove it)":f.rep)+'</div>';
+  if(has(f.instr))h+='<div class="field-hint" style="margin:6px 0 0">'+(f.rep!==null?"":"Suggestion: ")+esc(f.instr)+'</div>';
+  if(u.ex)h+='<div class="field-hint" style="margin:8px 0 0"><b>Why.</b> '+esc(f.why||"No reason was given for this one.")+'</div>';
+  if(u.op&&f.opts.length)h+='<div class="hz-opts">'+f.opts.map((o,i)=>'<button class="btn ghost" data-do="hzopt" data-id="'+f.id+'" data-i="'+i+'">'+esc(o)+'</button>').join("")+'</div>';
+  if(u.ed)h+='<div class="field" style="margin:8px 0 0"><label for="hzE'+f.id+'">Your wording for this passage</label><textarea id="hzE'+f.id+'" rows="3">'+esc(f.rep!==null&&f.rep!==""?f.rep:f.quote)+'</textarea></div><div class="hz-act"><button class="btn primary" data-do="hzedsave" data-id="'+f.id+'">Use my wording</button><button class="btn ghost" data-do="hzedx" data-id="'+f.id+'">Cancel</button></div>';
+  h+='<div class="hz-act">'+(f.rep!==null?'<button class="btn primary" data-do="hzapply" data-id="'+f.id+'">Apply</button>':'')+(f.opts.length?'<button class="btn ghost" data-do="hzopts" data-id="'+f.id+'" aria-expanded="'+!!u.op+'">Other options</button>':'')+'<button class="btn ghost" data-do="hzex" data-id="'+f.id+'">'+(u.ex?"Hide why":"Explain")+'</button><button class="btn ghost" data-do="hzed" data-id="'+f.id+'">Edit it myself</button><button class="btn ghost" data-do="hzkeep" data-id="'+f.id+'">Keep as is</button></div></div>';
+  return h}
+function hzPanel(rec,cur,n){
+  let hz=hzGet(rec,cur),stale=!!(rec.hz&&rec.hz.base!==cur.id&&arr0(rec.hz.findings).some(f=>f.status==='applied'));const fresh=!hz;if(fresh)hz=hzNewCopy(rec,cur,stale?arr0(rec.hz.findings).filter(f=>f.status==="kept"):[]);hzSync(hz);
+  const open=hz.findings.filter(HZ_OPEN),done=hz.findings.filter(f=>f.status==="applied"||f.status==="kept"),old=hz.findings.filter(f=>f.status==="outdated"),safe=open.filter(f=>f.safe),changed=hz.text.trim()!==cur.text.trim(),ran=hz.at>0;
+  const sub=hzSub.v==="copy"?"copy":"findings";
+  let h='';
+  if(stale)h+='<div class="field-hint warn" style="margin:0 0 10px">The scene was changed after this working copy was made, so this is a fresh copy of the current version. Your "Keep as is" choices were carried over. The earlier copy was not used.</div>';
+  h+='<div class="field-hint" style="margin:0 0 10px">A working copy of this scene. The scene itself does not change until you press "Use this version", and then the current text stays in Versions.</div>';
+  h+='<div class="hz-run"><button class="btn primary" data-do="hzrun">'+(ran?"Check what changed":"Run Prose Check")+'</button>'+(safe.length?'<button class="btn ghost" data-do="hzall">Apply all safe ('+safe.length+')</button>':'')+(hz.snap&&hz.snap.after===hz.text?'<button class="btn ghost" data-do="hzallundo">Undo apply all</button>':'')+'</div>';
+  h+='<div class="scw-tabs hz-sub" role="tablist"><button type="button" data-do="hzsub" data-id="findings" class="'+(sub==="findings"?"active":"")+'">Findings'+(open.length?' <span class="count-pill">'+open.length+'</span>':'')+'</button><button type="button" data-do="hzsub" data-id="copy" class="'+(sub==="copy"?"active":"")+'">Working copy</button></div>';
+  if(sub==="copy"){
+    h+='<div class="field" style="margin-top:10px"><textarea id="hzT" rows="14" style="line-height:1.6;font-size:16px">'+esc(hz.text)+'</textarea></div><div class="field-hint" style="margin:0 0 8px">'+wc(hz.text)+' words'+(changed?" \u00b7 differs from the current version":" \u00b7 same as the current version")+'</div><div class="hz-act"><button class="btn ghost" data-do="hzsavecopy">Save copy edits</button><button class="btn ghost" data-do="hzreset">Reset to current version</button></div>';
+    return h}
+  if(!ran&&!open.length)h+='<p class="field-hint" style="margin:12px 0">Nothing has been checked yet. Prose Check finds habits and departures from your preferences, judges each in context, and gives you a replacement you can apply, change or keep.</p>';
+  if(ran&&!open.length)h+='<p class="field-hint" style="margin:12px 0">'+(done.length?"Nothing left to look at.":"Nothing needs changing. The check found no problems in the working copy.")+'</p>';
+  h+=open.sort((a,b)=>PE_SEV.indexOf(b.sev)-PE_SEV.indexOf(a.sev)).map(f=>hzCard(f,hz)).join("");
+  if(done.length)h+='<div class="hz-sec">Dealt with ('+done.length+')</div>'+done.map(f=>hzCard(f,hz)).join("");
+  if(hz.fine&&hz.fine.length)h+='<details class="hz-det"><summary>Left alone by the check ('+hz.fine.length+')</summary>'+hz.fine.map(x=>'<div class="hz-card done"><div class="hz-q">'+esc(x.quote)+'</div><div class="field-hint" style="margin:6px 0 0">'+esc(x.why)+'</div></div>').join("")+'</details>';
+  if(old.length)h+='<details class="hz-det"><summary>Outdated by your edits ('+old.length+')</summary>'+old.map(f=>'<div class="hz-card done"><div class="hz-q">'+esc(f.quote)+'</div><div class="field-hint" style="margin:6px 0 0">This passage no longer exists in the working copy.</div></div>').join("")+'</details>';
+  return h}
+function hzBar(rec,cur){const hz=hzGet(rec,cur),ch=hz&&hz.text.trim()!==cur.text.trim();return'<div class="scw-act" data-act="hz" hidden><button class="btn ghost" data-do="hzreset">Discard changes</button><button class="btn primary" data-do="hzuse"'+(ch?"":" disabled")+'>Use this version</button></div>'}
+async function hzRefresh(pid){
+  const {n,rec,cur}=await sceneCur(pid);if(scOpen!==pid||!cur)return;const p=document.querySelector('[data-scp=humanize]');if(!p)return;
+  const keep=$("#sheetContent").scrollTop;p.innerHTML=hzPanel(rec,cur,n);
+  const bar=document.querySelector('[data-act=hz]');if(bar){const hz=hzGet(rec,cur),ch=hz&&hz.text.trim()!==cur.text.trim(),b=bar.querySelector('[data-do=hzuse]');if(b)b.disabled=!ch}
+  const cnt=document.querySelector('[data-sctab=humanize] .count-pill'),open=(hzGet(rec,cur)||hzNewCopy(rec,cur,[])).findings.filter(HZ_OPEN).length,tb=document.querySelector('.scw-tabs [data-sctab=humanize]');
+  if(tb){tb.innerHTML='Humanize'+(open?' <span class="count-pill">'+open+'</span>':'')}
+  $("#sheetContent").scrollTop=keep}
+async function hzEdit(pid,fn){
+  const {n,s,rec,cur}=await sceneCur(pid);let hz=hzGet(rec,cur);
+  if(!hz){hz=hzNewCopy(rec,cur,rec.hz&&rec.hz.base!==cur.id?arr0(rec.hz.findings).filter(f=>f.status==="kept"):[])}
+  const ta=document.getElementById("hzT");if(ta&&ta.isConnected&&ta.value!==hz.text)hz.text=ta.value;
+  const r=await fn(hz,{n,s,rec,cur});hzSync(hz);rec.hz=hz;await dbPut("scenes",rec);await hzRefresh(pid);return r}
+async function hzCheck(pid){
+  return hzEdit(pid,async(hz,{n,s,rec,cur})=>{
+    const D=await floorData(n),paras=hzParas(hz.text),done=new Set(hz.checked||[]),changed=hz.checked&&hz.checked.length?paras.filter(x=>!done.has(hzH(x))):paras;
+    if(!changed.length&&hz.at){toast("Nothing has changed since the last check.");return}
+    const p=proseOf(n),chk=changed.join("\n\n"),cand=hzCandidates(chk,p.avoid),vp=vpOf(n,s),bible=(await bibleFor(n,s)).join("\n"),openNow=hz.findings.filter(HZ_OPEN).map(f=>"- \""+f.quote+"\"").join("\n");
+    const pr="Task: Humanize check.\nThe author is the director of an AI-drafted scene and wants it to read naturally. Find places where the PROSE EXECUTION is weak. Judge only the writing, not the plot: another check handles the plot.\n\nThe author's chosen style and preferences. These are rules; never flag what they allow:\n"+proseBlock(p,pacingOf(n),vp)
+     +(p.avoid.length?"\n\nThe author's avoid-list: "+p.avoid.slice(0,60).join("; "):"")
+     +"\n\nWhat this scene is meant to do (context, do not judge it):\n"+briefText(s)
+     +(bible?"\n\nCharacters and story notes, for judging each character's voice and dialogue:\n"+clip(bible,2600):"")
+     +"\n\nCandidates found by code. These are only places to look. A phrase is not an error just because it is on a list: weigh each in context, and if it works where it stands put it in \"fine\" with the reason.\n"+(cand.length?cand.join("\n"):"(none)")
+     +"\n\nFULL SCENE (read-only context):\n"+clip(hz.text,9000)+"\n\nTEXT TO CHECK (report only inside this part"+(changed.length<paras.length?", which is what changed since the last check":"")+"):\n"+clip(chk,9000)
+     +(openNow?"\n\nAlready raised and still open, do not raise again:\n"+openNow:"")
+     +"\n\nLook for: departures from the author's preferences; repeated constructions and stock phrases; dialogue that sounds written instead of spoken; pacing and clarity problems; vague or ornate word choice; lines that do not sound like the character; unnecessary description, stacked similes, and closing lines that explain or sum up the feeling. Keep what is good.\nReturn JSON: {\"findings\":[{\"cat\":\"one of prefs, habit, dialogue, pacing, word, voice, excess\",\"quote\":\"exact words copied from the text, the smallest stretch containing the problem, normally 2 to 12 words\",\"replacement\":\"words that replace the quote exactly and fit its sentence, or an empty string to remove it, or null if it cannot be fixed by swapping words\",\"instruction\":\"short instruction when replacement is null, otherwise empty\",\"options\":[\"up to two other replacements\"],\"why\":\"one or two plain sentences on what is wrong and what the change does\",\"sev\":\"minor, drift or serious\",\"safe\":true or false}],\"fine\":[{\"quote\":\"exact words\",\"why\":\"why it works here\"}]}"
+     +"\nRules: every quote must be copied exactly from the text. A replacement keeps the meaning, events, names, numbers, tense and point of view, adds no new facts, and never uses an em dash. safe is true only for a small direct swap that cannot change meaning and is not dialogue. At most 14 findings and 6 fine items. An empty findings list is a correct answer when the writing is good.";
+    const r=await generateJson(pr,{system:SYS_H,tries:1,timeoutMs:75000}).catch(()=>null);
+    const d=r&&r.data;if(!d||!Array.isArray(d.findings)){toast("The check did not run. Try again later.","error");return}
+    const live=hz.findings.filter(f=>f.status==="open"||f.status==="kept"),add=[],ov=(x,y)=>{const a=evNorm(x.quote),b=evNorm(y.quote);return a.includes(b)||b.includes(a)};
+    d.findings.slice(0,14).forEach(f=>{const m=hzMake(f,hz.text,"ai");if(m&&!live.some(x=>ov(x,m))&&!add.some(x=>ov(x,m)))add.push(m)});
+    hz.findings=hz.findings.filter(f=>f.status!=="outdated"||false).concat(add);
+    hz.fine=arr0(hz.fine).filter(x=>hz.text.includes(x.quote)).concat(arr0(d.fine).slice(0,6).map(x=>{const hit=hzFind(hz.text,x&&x.quote);return hit?{quote:hit.exact,why:clip(String(x.why||""),240)}:null}).filter(Boolean)).slice(0,10);
+    hz.checked=paras.map(hzH);hz.at=Date.now();
+    toast(add.length?add.length+(add.length===1?" thing":" things")+" to look at.":"Nothing new to change.")})}
+
+
 async function finishScene(n,D,s,X,dr,note,auto){
   const p=proseOf(n),pace=pacingOf(n),rec0=D.byPlan[s.id],K=await kbContext(n,D,s),pf=await profFor(n,s);
-  let text=dr.text,out=await checkScene(n,D,s,X,text,K),rev=false;
+  let text=dr.text,out=await checkScene(n,D,s,X,text,K),rev=false,ev=null,lp=null;const vp0=vpOf(n,s);
+  if(p.review!==false&&!out.qa.checkFailed)ev=await evalProse(n,text,vp0,pace);
   /* one targeted revision, only when the style check says the scene clearly departs from the settings */
-  const so=!!(out.qa.style&&out.qa.style.off),po=!!(out.qa.pov&&out.qa.pov.off);
+  const so=!!(out.qa.style&&out.qa.style.off)&&!(ev&&ev.ok),po=!!(out.qa.pov&&out.qa.pov.off);
   if((so||po)&&!out.qa.checkFailed){
     try{
       const r=await generate("Task: Revise the scene for style.\nThe scene does not clearly follow the author's settings:\n"+[so&&"Style: "+out.qa.style.what,po&&"Point of view or tense: "+out.qa.pov.what].filter(Boolean).join("\n")+"\nRewrite it so that it follows them, changing as little else as possible: keep every event and fact, the meaning of each line of dialogue, the order of events and roughly the same length"+(po?". Rewrite the narration in "+povCheckText(p,vpOf(n,s))+", as the prose preferences describe, and keep dialogue as it is":"; keep the point of view and the tense")+". Return the full scene text only.\n\nScene:\n"+text,{system:SYS_W+"\n\n"+proseBlock(p,pace,vpOf(n,s)),temperature:.6,timeoutMs:90000}),nt=r.text.trim();
-      if(wc(nt)>=wc(text)*.6){const o2=await checkScene(n,D,s,X,nt,K);if(!o2.qa.checkFailed){text=nt;out=o2;rev=true}}
+      if(wc(nt)>=wc(text)*.6){const o2=await checkScene(n,D,s,X,nt,K);if(!o2.qa.checkFailed){text=nt;out=o2;rev=true;if(ev&&ev.ok)ev=await evalProse(n,text,vp0,pace)}}
     }catch(e){}}
+  if(ev&&ev.ok){
+    lp=await peLoop(n,text,ev,vp0,pace);
+    if(lp.changed){const o3=await checkScene(n,D,s,X,lp.text,K);
+      if(!o3.qa.checkFailed&&issuesOf(o3.qa)<=issuesOf(out.qa)){text=lp.text;out=o3}
+      else{lp.attempts.forEach(a=>{if(a.result==="kept")a.result="reverted"});lp.attempts.push({n:lp.attempts.length+1,result:"rejected",why:"the re-check found a new problem, so the original text was kept"});lp.changed=false;lp.text=text;lp.ev=ev}}
+    ev=lp.ev;out.qa.style=null}
   const w=wc(text),now=Date.now(),vid=uid(),sid=rec0?rec0.id:uid(),still=!!(out.qa.style&&out.qa.style.off),stillP=!!(out.qa.pov&&out.qa.pov.off);
   const stx=await recordScene(n,D,s,text,dr.beats); /* P1 stage 1: what this scene establishes */
   const cqN=stx.ok?await openConsCount(n,s,stx.ex,text):0; /* a scene that waits on a decision is never approved for you */
   const appF=stx.ok?await appFindings(n,D,s,stx.ex,text):[];
   const qa=Object.assign({avoid:checkAvoid(text,p.avoid),words:w,target:dr.W,range:dr.range||null,repeat:dr.rep.ratio>=REP?{pct:Math.round(dr.rep.ratio*100),retried:!!dr.rep.retried}:null},out.qa,{styleFixed:rev&&so&&!still,povFixed:rev&&po&&!stillP});
   qa.continuity=arr0(out.qa.continuity).concat(appF).slice(0,8);
+  if(ev!==null)qa.prose=peStore(ev,lp);
   {const pt=await priorTexts(D,s,3);const gn=gestNotes(text,pt),on=openNote(text,pt);qa.gestures=gn;qa.opening=on}
   if(still)qa.style=Object.assign({},out.qa.style,{revised:rev});
   try{const pm=proseMetrics(text);qa.metrics=pm;qa.proseNotes=metricNotes(pm,p)}catch(e){}
@@ -1954,28 +2187,48 @@ async function floorTab(n){
   if(chs.length){const tot=chs.length,show=floorAll?chs:chs.slice(0,20);
     h+='<div class="bf-h"><h2>Written<span class="count-pill">'+tot+'</span></h2></div>'+show.map(c=>{
       const ss=D.list.filter(s=>s.parentId===c.id),w=ss.filter(s=>D.byPlan[s.id]&&D.byPlan[s.id].currentVersionId),d=w.filter(s=>D.byPlan[s.id].status==="drafted").length;
-      return'<div class="card" data-do="fch" data-id="'+c.id+'" style="cursor:pointer"><div style="display:flex;gap:8px;align-items:center;margin-bottom:4px">'+(d?'<span class="pill voice">'+d+' to review</span>':'<span class="pill canon">Approved</span>')+'<span class="card-sub" style="margin:0">Chapter '+c.order+' \u00b7 '+w.length+' of '+ss.length+' scenes</span></div><div class="card-title">'+esc(c.title)+'</div>'+(d&&tier!=="auto"?'<div class="btn-row" style="margin-top:10px"><button class="btn primary" data-do="chapprove" data-id="'+c.id+'">Approve chapter</button></div>':'')+'</div>'}).join("")
+      return'<div class="card" data-do="fch" data-id="'+c.id+'" style="cursor:pointer"><div style="display:flex;gap:8px;align-items:center;margin-bottom:4px">'+(d?'<span class="pill voice">'+d+' to review</span>':'<span class="pill canon">Approved</span>')+'<span class="card-sub" style="margin:0">Chapter '+c.order+' \u00b7 '+w.length+' of '+ss.length+' scenes</span></div><div class="card-title">'+esc(c.title)+'</div>'+(d&&tier!=="auto"?'<div class="btn-row" style="margin-top:10px"><button class="btn primary" data-do="chapprove" data-id="'+c.id+'">Approve chapter</button></div>':'')+msRows(c,ss,D)+'</div>'}).join("")
     +(tot>20?'<button class="btn ghost" data-do="floorall" style="width:100%">'+(floorAll?"Show the latest 20":"Show all "+tot+" chapters")+'</button>':'')}
   return P(h)}
 async function openChapter(cid){
   const n=await dbGet("novels",S.novelId),D=await floorData(n),c=D.co[cid];if(!c)return;
   openSheet('<div class="sheet-sticky-top"><div class="sheet-handle"></div><h2>Chapter '+c.order+'</h2></div><div class="field-hint" style="margin:0 0 10px">'+esc(c.title)+'</div><div class="btn-row" style="margin:0 0 6px"><button class="btn primary" data-do="readch" data-id="'+cid+'">Read chapter</button></div>'+D.list.filter(s=>s.parentId===cid).map(s=>'<div data-do="fsc" data-id="'+s.id+'" style="padding:12px 0;border-top:1px solid var(--border-soft);cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:space-between"><div style="min-width:0"><b>'+esc(s.title)+'</b><div class="field-hint">'+esc(clip(s.summary,100))+'</div></div>'+'<span style="display:flex;gap:6px;flex-shrink:0">'+STP(D.byPlan[s.id])+flagPill(D.byPlan[s.id])+'</span></div>').join(""))}
-async function openScene(pid){
+let scTab="read",scOpen=null,floorOpen=new Map();
+function msDrawerClose(){const w=document.getElementById("msDrawer");if(w)w.remove()}
+function scTabSet(t){$$("#sheetContent [data-sctab]").forEach(b=>{const on=b.dataset.sctab===t;b.classList.toggle("active",on);b.setAttribute("aria-selected",on?"true":"false")});$$("#sheetContent [data-scp]").forEach(p=>{p.hidden=p.dataset.scp!==t});$$("#sheetContent [data-act]").forEach(a=>{a.hidden=a.dataset.act!==(t==="humanize"?"hz":"main")})}
+async function msDrawerOpen(pid){
+  msDrawerClose();const n=await dbGet("novels",S.novelId),D=await floorData(n);
+  const body=D.chs.slice().sort((a,b)=>a.order-b.order).map(c=>{const ss=D.list.filter(x=>x.parentId===c.id).sort((a,b)=>a.order-b.order);if(!ss.length)return"";
+    return'<div class="ms-dch">Chapter '+c.order+'<span>'+esc(clip(c.title,44))+'</span></div>'+ss.map(x=>{const r=D.byPlan[x.id],wr=!!(r&&r.currentVersionId);return'<button class="ms-dsc'+(x.id===pid?" on":"")+(wr?"":" dim")+'" data-do="scgo" data-id="'+x.id+'"><span class="ms-n">'+x.order+'</span><span class="ms-dt">'+esc(clip(x.title,48))+'</span>'+(wr?STP(r)+flagPill(r):'<span class="field-hint" style="margin:0">Not written</span>')+'</button>'}).join("")}).join("");
+  const w=document.createElement("div");w.id="msDrawer";w.className="ms-dw";
+  w.innerHTML='<div class="ms-scrim" data-do="msdclose"></div><aside class="ms-drawer" role="dialog" aria-modal="true" aria-label="Chapters and scenes"><div class="ms-dhead"><h3>Manuscript</h3><button class="btn ghost back-sm" data-do="msdclose" aria-label="Close the chapter list">'+icon("close",16)+'</button></div><div class="ms-dbody">'+body+'</div></aside>';
+  document.body.appendChild(w);const f=w.querySelector(".ms-dsc.on");if(f){f.scrollIntoView({block:"center"});f.focus({preventScroll:true})}}
+function msRows(c,ss,D){
+  const open=floorOpen.has(c.id)?floorOpen.get(c.id):ss.some(x=>D.byPlan[x.id]&&D.byPlan[x.id].status==="drafted");
+  return'<button class="ms-tog" data-do="fcht" data-id="'+c.id+'" aria-expanded="'+open+'" aria-label="Scenes of chapter '+c.order+'">'+ss.length+(ss.length===1?" scene":" scenes")+icon("chevDown",16)+'</button>'
+   +'<div class="ms-rows" data-rows="'+c.id+'"'+(open?"":" hidden")+'>'+ss.slice().sort((a,b)=>a.order-b.order).map(x=>{const r=D.byPlan[x.id],wr=!!(r&&r.currentVersionId);
+    return'<div class="ms-row'+(wr?"":" dim")+'" data-do="fsc" data-id="'+x.id+'" role="button" tabindex="0"><span class="ms-n">'+x.order+'</span><div class="ms-rt"><b>'+esc(x.title)+'</b><span>'+(wr?(r.words||0)+" words · ":"")+esc(clip(x.summary,70))+'</span></div><span style="display:flex;gap:6px;flex-shrink:0">'+STP(r)+(wr?flagPill(r):"")+'</span></div>'}).join("")+'</div>'}
+async function openScene(pid,tab){
   const n=await dbGet("novels",S.novelId),D=await floorData(n),s=D.list.find(x=>x.id===pid),rec=D.byPlan[pid];if(!s)return;
-  if(!rec||!rec.currentVersionId){openSheet('<div class="sheet-sticky-top"><div class="sheet-handle"></div><h2>'+esc(s.title)+'</h2></div><div class="field-hint" style="margin:0 0 10px">Not written yet. Purpose: '+esc(s.summary)+'</div><div class="btn-row"><button class="btn ghost" data-do="close">Close</button></div>');return}
-  const vs=(await dbBy("scene_versions","sceneId",rec.id)).sort((a,b)=>b.createdAt-a.createdAt),cur=vs.find(v=>v.id===rec.currentVersionId)||vs[0],q=cur.qa||{},stH=await sceneStateHtml(rec,pid);
-  openSheet('<div class="sheet-sticky-top"><div class="sheet-handle"></div><h2>Chapter '+D.co[s.parentId].order+', scene '+s.order+'</h2></div>'
-   +'<div style="display:flex;gap:8px;align-items:center;margin-bottom:10px">'+STP(rec)+'<span class="card-sub" style="margin:0">'+wc(cur.text)+' words'+(q.range?' of about '+q.range[0]+' to '+q.range[1]:q.target?' of about '+q.target:'')+'</span></div>'
-   +((q.avoid||[]).length?'<div class="field-hint warn" style="margin:0 0 8px">Avoid-list hits: '+q.avoid.map(a=>esc(a.p)+(a.n>1?' x'+a.n:'')).join(", ")+'</div>':'')
+  if(!rec||!rec.currentVersionId){openSheet('<div class="sheet-sticky-top"><div class="sheet-handle"></div><h2>'+esc(s.title)+'</h2></div><div class="field-hint" style="margin:0 0 10px">Not written yet. Purpose: '+esc(s.summary)+'</div><div class="btn-row"><button class="btn ghost" data-do="scdrawer">Chapters</button><button class="btn ghost" data-do="close">Close</button></div>');scOpen=pid;return}
+  const vs=(await dbBy("scene_versions","sceneId",rec.id)).sort((a,b)=>b.createdAt-a.createdAt),cur=vs.find(v=>v.id===rec.currentVersionId)||vs[0],q=cur.qa||{},stH=await sceneStateHtml(rec,pid),dm=new Set(q.dismissed||[]);
+  const rvN=issuesOf(q)+arr0(q.issues).length+peLive(q,dm).filter(f=>f.sev==="drift").length+((q.avoid||[]).length?1:0)+((q.purposeMet===false||q.changeMet===false)?1:0)+(q.prose&&q.prose.ran===false?1:0);
+  if(scOpen!==pid)scTab="read";scOpen=pid;if(tab)scTab=tab;const hzP=hzPanel(rec,cur,n),hzOpenN=(hzGet(rec,cur)||{findings:[]}).findings.filter(HZ_OPEN).length;
+  const review=((q.avoid||[]).length?'<div class="field-hint warn" style="margin:0 0 8px">Avoid-list hits: '+q.avoid.map(a=>esc(a.p)+(a.n>1?' x'+a.n:'')).join(", ")+'</div>':'')
    +(q.purposeMet===false||q.changeMet===false?'<div class="field-hint" style="margin:0 0 8px">Against the brief: the check felt this scene may not do what was set out. This is advice only. Read it and decide.</div>':'')+(devOf(rec)?'<div class="field-hint" style="margin:0 0 8px"><b>Departs from the plan ('+esc(rec.deviation.level)+').</b> '+esc(rec.deviation.what)+(has(rec.deviation.why)?' Why: '+esc(rec.deviation.why):'')+' Recorded, not an error.</div>':'')+(has(rec.outcome)?'<div class="field-hint" style="margin:0 0 8px">What changed: '+esc(rec.outcome)+'</div>':'')
    +(rec.rework?'<div class="field-hint warn" style="margin:0 0 8px"><b>Your decision.</b> '+esc(rec.rework.text)+' Regenerate this scene and Nemesis will follow it.</div>':'')+qaExtra(q,pid)+stH+(arr0(q.issues).length?'<div class="field-hint warn" style="margin:0 0 8px">'+arr0(q.issues).map(esc).join("<br>")+'</div>':'')
-   +(q.checkFailed?'<div class="field-hint" style="margin:0 0 8px">The AI check did not run. <button class="btn ghost fit" data-do="screcheck" data-id="'+pid+'">Re-check</button></div>':'')
-   +beatsHtml(rec,pid)+'<div class="field"><textarea id="scT" rows="14" style="line-height:1.55">'+esc(cur.text)+'</textarea></div>'
+   +(q.checkFailed?'<div class="field-hint" style="margin:0 0 8px">The AI check did not run. <button class="btn ghost fit" data-do="screcheck" data-id="'+pid+'">Re-check</button></div>':'')+beatsHtml(rec,pid);
+  const read=(rvN?'<button class="scw-banner" data-sctab="review"><span>'+rvN+(rvN===1?" thing":" things")+' to look at in Review</span>'+icon("chevDown",16)+'</button>':'')
+   +'<div class="field" style="margin-bottom:8px"><textarea id="scT" rows="14" style="line-height:1.6;font-size:16px">'+esc(cur.text)+'</textarea></div>'
    +'<div class="field"><label for="scN">Note for the writer</label><input type="text" id="scN" placeholder="Optional, for example: darker"></div>'
-   +'<div class="btn-row"><button class="btn ghost" data-do="scregen" data-id="'+pid+'">Regenerate</button><button class="btn ghost" data-do="scsave" data-id="'+pid+'">Save edits</button></div>'
-   +'<div class="btn-row">'+((q.avoid||[]).length?'<button class="btn ghost" data-do="scfix" data-id="'+pid+'">Fix flagged</button>':'')+'<button class="btn ghost" data-do="scadd" data-id="'+pid+'">Add selection to avoid-list</button></div>'
-   +'<div class="btn-row"><button class="btn ghost ask-about" data-do="askabout" data-k="plan" data-id="'+pid+'">Ask about this</button></div>'+'<div class="btn-row"><button class="btn primary" data-do="scapprove" data-id="'+pid+'"'+(rec.status==="approved"?' disabled':'')+'>'+(rec.status==="approved"?"Approved":"Approve scene")+'</button></div>'
-   +(vs.length>1?'<div class="field" style="margin-top:14px"><label>Versions</label>'+vs.map(v=>'<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--border-soft)"><span class="field-hint" style="margin:0">'+esc(v.reason)+' \u00b7 '+v.words+' words'+(v.id===rec.currentVersionId?' \u00b7 current':'')+'</span>'+(v.id===rec.currentVersionId?'':'<button class="btn ghost fit" data-do="screstore" data-id="'+v.id+'" data-pid="'+pid+'">Restore</button>')+'</div>').join("")+'</div>':''))}
+   +'<div class="scw-more"><button class="btn ghost" data-do="scregen" data-id="'+pid+'">Regenerate</button><button class="btn ghost ask-about" data-do="askabout" data-k="plan" data-id="'+pid+'">Ask about this</button>'+((q.avoid||[]).length?'<button class="btn ghost" data-do="scfix" data-id="'+pid+'">Fix flagged</button>':'')+'<button class="btn ghost" data-do="scadd" data-id="'+pid+'">Add selection to avoid-list</button></div>';
+  const ver=vs.map(v=>'<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--border-soft)"><span class="field-hint" style="margin:0">'+esc(v.reason)+' · '+v.words+' words'+(v.id===rec.currentVersionId?' · current':'')+'</span>'+(v.id===rec.currentVersionId?'':'<button class="btn ghost fit" data-do="screstore" data-id="'+v.id+'" data-pid="'+pid+'">Restore</button>')+'</div>').join("")+(vs.length<2?'<p class="field-hint">This is the only version so far. Saving an edit or regenerating keeps the old one here.</p>':'');
+  openSheet('<div class="scw-top"><div class="scw-bar"><button class="btn ghost back-sm" data-do="close" aria-label="Close the scene">'+icon("arrowLeft",16)+'</button><h2>Chapter '+D.co[s.parentId].order+', scene '+s.order+'</h2><button class="btn ghost back-sm" data-do="scdrawer" aria-label="Chapters and scenes">'+icon("rows",16)+'</button></div>'
+   +'<div class="scw-meta">'+STP(rec)+'<span class="card-sub" style="margin:0">'+wc(cur.text)+' words'+(q.range?' of about '+q.range[0]+' to '+q.range[1]:q.target?' of about '+q.target:'')+'</span></div>'
+   +'<div class="scw-tabs" role="tablist"><button type="button" role="tab" data-sctab="read">Read</button><button type="button" role="tab" data-sctab="review">Review'+(rvN?' <span class="count-pill">'+rvN+'</span>':'')+'</button><button type="button" role="tab" data-sctab="humanize">Humanize'+(hzOpenN?' <span class="count-pill">'+hzOpenN+'</span>':'')+'</button><button type="button" role="tab" data-sctab="versions">Versions'+(vs.length>1?' <span class="count-pill">'+vs.length+'</span>':'')+'</button></div></div>'
+   +'<div data-scp="read">'+read+'</div><div data-scp="review" hidden>'+(review||'<p class="field-hint">Nothing to review. The checks found no problems.</p>')+'</div><div data-scp="humanize" hidden>'+hzP+'</div><div data-scp="versions" hidden>'+ver+'</div>'
+   +hzBar(rec,cur)+'<div class="scw-act" data-act="main"><button class="btn ghost" data-do="scsave" data-id="'+pid+'">Save edits</button><button class="btn primary" data-do="scapprove" data-id="'+pid+'"'+(rec.status==="approved"?' disabled':'')+'>'+(rec.status==="approved"?"Approved":"Approve scene")+'</button></div>');
+  $("#sheetContent").classList.add("scw");scTabSet(scTab);$("#sheetContent").scrollTop=0}
 async function sceneCur(pid){const n=await dbGet("novels",S.novelId),D=await floorData(n),s=D.list.find(x=>x.id===pid),rec=D.byPlan[pid],vs=rec?await dbBy("scene_versions","sceneId",rec.id):[];return{n,D,s,rec,cur:vs.find(v=>v.id===(rec&&rec.currentVersionId))}}
 async function addVersion(pid,text,reason,note){
   const {n,s,rec,cur}=await sceneCur(pid),p=proseOf(n),now=Date.now(),vid=uid(),w=wc(text),qa=Object.assign({},cur.qa||{},{avoid:checkAvoid(text,p.avoid),words:w});
@@ -1985,7 +2238,35 @@ async function addVersion(pid,text,reason,note){
 addEventListener("click",async e=>{
   const pcp=e.target.closest("[data-preset]");if(pcp){applyPreset(pcp.dataset.preset);return}
   const sg=e.target.closest("[data-pk] button");if(sg){[...sg.parentElement.children].forEach(x=>x.classList.toggle("active",x===sg));if($("#prPre"))syncPresetUi();else syncConflicts();return}
+  const stb=e.target.closest("[data-sctab]");if(stb){scTab=stb.dataset.sctab;scTabSet(scTab);const sc=$("#sheetContent");if(sc)sc.scrollTop=0;return}
   const t=e.target.closest("[data-do]");if(!t)return;const d=t.dataset.do,id=t.dataset.id;
+  if(d==="scdrawer")return msDrawerOpen(scOpen);
+  if(d==="msdclose"){msDrawerClose();return}
+  if(d==="scgo"){const ta=$("#scT");let dirty=false;if(ta&&scOpen){const c=await sceneCur(scOpen);dirty=!!(c.cur&&ta.value.trim()!==c.cur.text.trim())}if(dirty){toast("Save your edits first, then switch scenes.");return}msDrawerClose();return openScene(id)}
+  if(d==="fcht"){const w=document.querySelector('[data-rows="'+id+'"]');if(!w)return;const o=w.hidden;w.hidden=!o;floorOpen.set(id,o);t.setAttribute("aria-expanded",o?"true":"false");return}
+  if(d==="hzopen"){scTab="humanize";scTabSet("humanize");const sc=$("#sheetContent");if(sc)sc.scrollTop=0;return}
+  if(d==="hzrun")return busyBtn(t,"Checking...",()=>hzCheck(scOpen));
+  if(d==="hzsub")return hzEdit(scOpen,()=>{hzSub.v=id==="copy"?"copy":"findings"});
+  if(d==="hzapply")return hzEdit(scOpen,hz=>{const f=hz.findings.find(x=>x.id===id);if(!f)return;if(!hzApply(hz,f,f.rep))toast("That passage is no longer in the working copy.")});
+  if(d==="hzopt")return hzEdit(scOpen,hz=>{const f=hz.findings.find(x=>x.id===id),o=f&&f.opts[+t.dataset.i];if(!f||o===undefined)return;if(!hzApply(hz,f,o))toast("That passage is no longer in the working copy.");else hzUi.delete(f.id)});
+  if(d==="hzundo")return hzEdit(scOpen,hz=>{const f=hz.findings.find(x=>x.id===id);if(f)hzUndo(hz,f)});
+  if(d==="hzkeep")return hzEdit(scOpen,hz=>{const f=hz.findings.find(x=>x.id===id);if(f)f.status="kept"});
+  if(d==="hzreopen")return hzEdit(scOpen,hz=>{const f=hz.findings.find(x=>x.id===id);if(f)f.status="open"});
+  if(d==="hzopts"||d==="hzex"||d==="hzed"||d==="hzedx"){const u=Object.assign({},hzUi.get(id)||{});if(d==="hzopts")u.op=!u.op;if(d==="hzex")u.ex=!u.ex;if(d==="hzed")u.ed=true;if(d==="hzedx")u.ed=false;hzUi.set(id,u);return hzRefresh(scOpen)}
+  if(d==="hzedsave"){const el=document.getElementById("hzE"+id),v=el?el.value.trim():null;if(v===null)return;return hzEdit(scOpen,hz=>{const f=hz.findings.find(x=>x.id===id);if(!f)return;if(!hzApply(hz,f,v))toast("That passage is no longer in the working copy.");else{const u=Object.assign({},hzUi.get(id)||{});u.ed=false;hzUi.set(id,u)}})}
+  if(d==="hzall")return hzEdit(scOpen,hz=>{const list=hz.findings.filter(f=>f.status==="open"&&f.safe);if(!list.length)return;const before=hz.text,ids=[];list.forEach(f=>{if(hzApply(hz,f,f.rep))ids.push(f.id)});hz.snap={before,after:hz.text,ids};toast("Applied "+ids.length+". You can undo them all together.")});
+  if(d==="hzallundo")return hzEdit(scOpen,hz=>{if(!hz.snap||hz.snap.after!==hz.text){toast("The copy has changed since, so use Undo on each card.");return}hz.text=hz.snap.before;hz.findings.forEach(f=>{if(hz.snap.ids.includes(f.id)){f.status="open";f.stale=false}});hz.snap=null;toast("Undone.")});
+  if(d==="hzsavecopy")return hzEdit(scOpen,()=>{toast("Working copy saved.")});
+  if(d==="hzreset"){const ok=await canonConfirm("Discard the changes in this working copy and start again from the current version? Findings you chose to keep as is stay kept.",{ok:"Discard"});if(!ok)return;const {rec,cur}=await sceneCur(scOpen);rec.hz=hzNewCopy(rec,cur,arr0(rec.hz&&rec.hz.findings).filter(f=>f.status==="kept"));await dbPut("scenes",rec);toast("Working copy reset.");return hzRefresh(scOpen)}
+  if(d==="hzuse")return busyBtn(t,"Saving...",async()=>{
+    await hzEdit(scOpen,()=>{});const {rec,cur}=await sceneCur(scOpen),hz=hzGet(rec,cur);
+    if(!hz){toast("This working copy was made from an older version. Reset it to start from the current one.");return}
+    if(wc(hz.text)<20){toast("The scene text is too short to save.");return}
+    if(hz.text.trim()===cur.text.trim()){toast("There are no changes to use.");return}
+    const was=rec.status;await addVersion(scOpen,hz.text.trim(),"humanize");
+    const c2=await sceneCur(scOpen);c2.rec.hz=Object.assign(hz,{base:c2.cur.id,snap:null});if(was==="approved")c2.rec.status="drafted";await dbPut("scenes",c2.rec);
+    let ok=false;try{ok=await rerecord(scOpen)}catch(x){}
+    toast((was==="approved"?"New version saved. The scene needs approving again.":"New version saved.")+(ok?"":" The story state could not be updated. Open the scene and press Record again."));render();await openScene(scOpen,"humanize")});
   if(d==="saveprose")return saveProse();
   if(d==="preex")return openPresetExamples();
   if(d==="planarc")return busyBtn(t,"Drafting...",()=>planStep(2));
@@ -2009,6 +2290,20 @@ addEventListener("click",async e=>{
     const r=await generate("Task: Fix the flagged phrases.\nRewrite the scene below so that none of these phrases or patterns appear: "+q.map(a=>a.p).join("; ")+". Change as little as possible: keep the meaning, voice, point of view, tense, events and length. Return the full revised scene text only.\n\nScene:\n"+text,{system:SYS_W+"\n\n"+proseBlock(proseOf(n),pacingOf(n)),temperature:.5,timeoutMs:90000}),nt=r.text.trim();
     if(wc(nt)<wc(text)*.5)throw new Error("Gemini reply was cut off before it finished");
     await addVersion(id,nt,"fix");try{await rerecord(id)}catch(x){}const c2=await sceneCur(id);toast((c2.cur.qa.avoid||[]).length?"Fixed most flagged phrases. Some remain.":"Flagged phrases fixed.");render();await openScene(id)}catch(err){toast(humanize(err),"error")}});
+  if(d==="scpeval")return busyBtn(t,"Reviewing...",async()=>{const {n,s,rec,cur}=await sceneCur(id),ta=$("#scT");
+    if(ta&&ta.value.trim()!==cur.text.trim())return toast("Save your edits first, then review.");
+    const ev=await evalProse(n,cur.text,vpOf(n,s),pacingOf(n));if(!ev.ok){toast("The review did not run. Try again later.","error");return}
+    cur.qa=Object.assign({},cur.qa,{prose:peStore(ev,null)});rec.qa=cur.qa;await dbBatch([["scenes",rec],["scene_versions",cur]]);toast("Reviewed.");render();await openScene(id)});
+  if(d==="scpfix")return busyBtn(t,"Fixing...",async()=>{const {n,s,rec,cur}=await sceneCur(id),ta=$("#scT");
+    if(ta&&ta.value.trim()!==cur.text.trim())return toast("Save your edits first, then fix the passages.");
+    const vp=vpOf(n,s),pace=pacingOf(n),ev=await evalProse(n,cur.text,vp,pace);if(!ev.ok){toast("The review did not run. Try again later.","error");return}
+    const dm=new Set((cur.qa&&cur.qa.dismissed)||[]);
+    const keep=async(lp,msg)=>{cur.qa=Object.assign({},cur.qa,{prose:peStore(lp?lp.ev:ev,lp)});rec.qa=cur.qa;await dbBatch([["scenes",rec],["scene_versions",cur]]);toast(msg);render();return openScene(id)};
+    if(!peAct(ev,dm).length)return keep(null,"Nothing needs fixing.");
+    const lp=await peLoop(n,cur.text,ev,vp,pace);
+    if(!lp.changed)return keep(Object.assign({},lp,{ev}),"The revision was not used. The text is unchanged.");
+    await addVersion(id,lp.text,"prose fix");const c2=await sceneCur(id);c2.cur.qa=Object.assign({},c2.cur.qa,{prose:peStore(lp.ev,lp)});c2.rec.qa=c2.cur.qa;await dbBatch([["scenes",c2.rec],["scene_versions",c2.cur]]);
+    try{await rerecord(id)}catch(x){}toast("Fixed the flagged passages. The old version is kept.");render();await openScene(id)});
   if(d==="scadd"){const ta=$("#scT"),sel=ta.value.slice(ta.selectionStart,ta.selectionEnd).trim();
     if(!sel)return toast("Select a phrase in the text first.");if(sel.length<3||sel.length>80||/\n/.test(sel))return toast("Select a short phrase of up to 80 characters on one line.");
     const {n}=await sceneCur(id),p=proseOf(n);if(p.avoid.some(x=>x.toLowerCase()===sel.toLowerCase()))return toast("That phrase is already on the avoid-list.");
@@ -2024,6 +2319,18 @@ async function addVersionQa(pid,text){const {n,rec,cur}=await sceneCur(pid),p=pr
 /* ---------- M4 UI: knowledge screen, scene flags, job recovery ---------- */
 const whenLbl=k=>!k.storyOrder?"from the start":k.sceneId?"chapter "+Math.floor(k.storyOrder/1000)+", scene "+(k.storyOrder%1000):"from chapter "+Math.floor(k.storyOrder/1000);
 const flagPill=r=>r&&issuesOf(r.qa)>0?'<span class="pill alert">Check</span>':'';
+function peHtml(q,pid,dm){
+  const P=q.prose;if(!P)return"";
+  if(!P.ran)return'<div class="field-hint" style="margin:0 0 8px">The prose review did not run. <button class="btn ghost fit" data-do="scpeval" data-id="'+pid+'">Review again</button></div>';
+  const all=arr0(P.findings),live=all.filter(f=>f.verified&&!f.intentional&&!dm.has(peKey(f))),kept=all.filter(f=>f.verified&&f.intentional),unv=all.filter(f=>!f.verified),lab={serious:"Serious",drift:"Drift",minor:"Minor"};
+  let h='<div class="card" style="margin:0 0 10px"><div class="card-sub" style="margin:0 0 6px"><b>Prose review</b></div><div class="field-hint help">Nemesis compares the scene with your style choices and quotes the passage behind each point. Minor is a single small thing and is only noted. Drift is a pattern, or one clear departure, and its passages are revised. Serious means the scene contradicts a chosen setting and it holds the scene back from automatic approval until you fix it or keep it as is. Plot and continuity are checked separately.</div>';
+  if(!live.length)h+='<div class="field-hint" style="margin:0 0 6px">Nothing to fix. The prose follows your chosen style.</div>';
+  ["serious","drift","minor"].forEach(sv=>live.filter(f=>f.sev===sv).forEach(f=>{h+='<div class="kb-flag"><div class="field-hint'+(sv==="minor"?"":" warn")+'" style="margin:0"><b>'+lab[sv]+'</b> · '+esc(f.label)+': '+esc(f.what)+'<br><i>“'+esc(f.evidence)+'”</i>'+(has(f.fix)?'<br>Change: '+esc(f.fix):"")+'</div>'+(sv!=="minor"?'<button class="btn ghost fit" data-do="scdismiss" data-id="'+pid+'" data-key="'+esc(peKey(f))+'">Keep as is</button>':"")+'</div>'}));
+  if(kept.length)h+='<div class="field-hint" style="margin:0 0 6px">Looked deliberate and fits your style, so left alone: '+kept.map(f=>esc(f.label)).join(", ")+'.</div>';
+  if(unv.length)h+='<div class="field-hint" style="margin:0 0 6px">'+unv.length+(unv.length===1?" point was":" points were")+' ignored because its quotation could not be found in the text.</div>';
+  const at=arr0(P.attempts);
+  if(at.length)h+='<div class="field-hint" style="margin:0 0 6px">'+(P.revised?"Nemesis revised only the flagged passages":"Nemesis tried to revise the flagged passages")+' ('+at.length+(at.length===1?" attempt":" attempts")+'). '+at.filter(a=>a.result!=="kept").map(a=>"Attempt "+a.n+" was not used: "+esc(a.why||a.result)+".").join(" ")+'</div>';
+  return h+'<div class="btn-row">'+(live.some(f=>f.sev!=="minor")?'<button class="btn ghost" data-do="scpfix" data-id="'+pid+'">Fix these passages</button>':'')+'<button class="btn ghost" data-do="hzopen">Fix in Humanize</button><button class="btn ghost" data-do="scpeval" data-id="'+pid+'">Review again</button></div></div>'}
 function qaExtra(q,pid){
   const dm=new Set(q.dismissed||[]);let h="";
   if(q.repeat)h+='<div class="field-hint warn" style="margin:0 0 8px">This scene repeats earlier material ('+q.repeat.pct+'% of its phrasing)'+(q.repeat.retried?" even after one automatic rewrite":"")+'. Regenerate it with a note, or edit it.</div>';
@@ -2034,6 +2341,7 @@ function qaExtra(q,pid){
   else if(q.styleFixed)h+='<div class="field-hint" style="margin:0 0 8px">Nemesis revised this scene once to match your style settings.</div>';
   if(q.pov&&q.pov.off&&!dm.has("pov"))h+='<div class="kb-flag"><div class="field-hint warn" style="margin:0">Point of view or tense: '+esc(q.pov.what)+'.'+(q.pov.revised?" Nemesis rewrote the scene once and it still drifts.":"")+' Regenerate with a note, or edit it.</div><button class="btn ghost fit" data-do="scdismiss" data-id="'+pid+'" data-key="pov">Mark as deliberate</button></div>';
   else if(q.povFixed)h+='<div class="field-hint" style="margin:0 0 8px">Nemesis rewrote this scene once to fix its point of view or tense.</div>';
+  h+=peHtml(q,pid,dm);
   h+=p4Notes(q);
   const k=arr0(q.know);
   if(k.length)h+='<div class="field-hint" style="margin:0 0 8px">Learned here: '+k.map(x=>esc(x.holderName)+" "+x.stance+" "+esc(x.propText||"")).join("; ")+'. Recorded in the Ledger when you approve the scene.</div>';
@@ -3467,7 +3775,7 @@ addEventListener("click",async e=>{
   if(d==="goask"){askPane="chat";S.tab="ask";history.replaceState(S,"");await render();return askScroll()}
 });
 
-const BUILD={tag:"ask2-b1",date:"29 Nov 2026",note:"Ask restyled: assistant and chats pill, composer card, Quick Actions sheet"};
+const BUILD={tag:"h1-b1",date:"30 Nov 2026",note:"Humanizer H1: Humanize tab with a working copy, Prose Check and actionable findings"};
 const PROSE_NEW={syntax:[["simple","Simple"],["moderate","Moderate"],["complex","Complex"]],clauses:[["low","Low"],["balanced","Balanced"],["high","High"]],cadence:[["direct","Direct"],["varied","Varied"],["flowing","Flowing"],["deliberate","Deliberate"]],paragraphing:[["compact","Compact"],["balanced","Balanced"],["spacious","Spacious"]],subtext:[["explicit","Explicit"],["balanced","Balanced"],["implicit","Implicit"]],distance:[["close","Close"],["moderate","Moderate"],["distant","Distant"]],emotion:[["restrained","Restrained"],["balanced","Balanced"],["expressive","Expressive"]]};
 Object.assign(PSEG,PROSE_NEW);
 PSEG.rhythm=[["short","Short"],["mixed","Varied"],["long","Extended"]];
@@ -3562,6 +3870,7 @@ async function vProse(){
    +g("Tone & Atmosphere",'<div class="field-hint help" style="margin:0 0 10px">The mood and feel of the book, for example bleak and tense, or warm with dry humour. It does not change sentence length, vocabulary or point of view. Those come from the controls above, which win if the two disagree.</div><div class="field"><label for="prT">Tone and atmosphere</label><textarea id="prT" rows="3" maxlength="'+PRLIM+'" placeholder="Optional">'+esc(p.tone)+'</textarea></div>')
    +g("Narrative Preferences",'<div class="field-hint help" style="margin:0 0 10px">How the story is told, for example slow reveals, chapters that end on a turn, or humour only from the characters. The style controls above win if they disagree.</div><div class="field"><label for="prNv">Narrative preferences</label><textarea id="prNv" rows="3" maxlength="'+PRLIM+'" placeholder="Optional">'+esc(p.narr)+'</textarea></div>')
    +g("Additional Instructions",'<div class="field-hint help" style="margin:0 0 10px">Anything else the writer should know that does not fit above. The avoid-list below is separate.</div><div class="field"><label for="prN">Additional instructions</label><textarea id="prN" rows="3" maxlength="'+PRLIM+'" placeholder="Optional">'+esc(p.notes)+'</textarea></div><div id="prCf" class="field-hint warn" style="margin:10px 0 0">'+cfHtml(proseConflicts(p))+'</div>')
+   +g("Prose review",'<div class="field-hint help" style="margin:0 0 10px">After each scene is written, Nemesis can compare it with your style choices and quote the passages that depart from them. Only drifting or serious passages are revised, and only those passages. It costs one extra Gemini call per scene, and up to four more when something needs fixing.</div><div class="field"><label class="ask-sw" for="prRv"><input type="checkbox" id="prRv"'+(p.review!==false?" checked":"")+'><span>Review the prose after each scene</span></label></div>')
    +g("Avoid-list",'<div class="field-hint help" style="margin:0 0 10px">One phrase per line. Every scene is checked against this list by code.</div><div class="field"><textarea id="prA" rows="8">'+esc(p.avoid.join("\n"))+'</textarea></div><div class="btn-row"><button class="btn ghost" data-do="avoiddef" style="min-height:44px">Reset to defaults</button></div>')
    +'<div class="btn-row" style="margin-top:6px"><button class="btn primary" data-do="saveprose" style="min-height:48px">Save prose preferences</button></div></div></div>'}
 try{if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
