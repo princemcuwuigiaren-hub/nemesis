@@ -767,7 +767,16 @@ details.prAdv[open]>summary::after{content:"\2212"}
 .hz-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}.hz-act .btn{flex:1 1 auto;width:auto;min-height:44px;margin:0}
 .hz-opts{display:flex;flex-direction:column;gap:8px;margin-top:8px}.hz-opts .btn{width:100%;min-height:44px;text-align:left;justify-content:flex-start;margin:0}
 .hz-sec{margin:18px 2px 4px;font-weight:700;font-size:12.5px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
+.hz-sw{margin:0 0 8px;min-height:44px}
+.hz-ar{font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 6px}.hz-bt{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:14.5px;line-height:1.45}.hz-bt i{color:var(--text-muted);font-style:normal}.hz-bt .pill{flex:0 0 auto}
 .hz-det{margin-top:14px}.hz-det summary{min-height:44px;display:flex;align-items:center;color:var(--text-muted);font-weight:600;font-size:14px;cursor:pointer}
+.hz-comp{margin:0 0 12px;border-radius:22px}.hz-comp textarea{font-size:16px!important;min-height:44px}
+.hz-mode{font-size:12.5px;color:var(--text-muted);white-space:nowrap}
+.hz-ad{font-size:15px;line-height:1.55}.hz-ad p{margin:0 0 8px}
+.hz-qa{position:absolute;left:0;right:0;bottom:0;max-height:88vh;max-height:88dvh;overflow-y:auto;background:var(--bg);border-radius:22px 22px 0 0;box-shadow:var(--shadow-lg);padding:6px 12px calc(var(--sab) + 18px);animation:qaIn .2s ease both}
+@media (min-width:900px) and (hover:hover){.hz-qa{left:50%;right:auto;width:560px;transform:translateX(-50%)}}
+@keyframes qaIn{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+.ms-dw{z-index:80}
 </style>
 </head>
 <body>
@@ -776,7 +785,7 @@ details.prAdv[open]>summary::after{content:"\2212"}
 <div class="sheet-backdrop" id="sheetBackdrop"><div class="sheet" id="sheetContent" role="dialog" aria-modal="true"></div></div>
 <div class="confirm-backdrop" id="confirmBackdrop"><div class="confirm-dialog" id="confirmDialog" role="dialog" aria-modal="true"></div></div>
 <script>
-addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("msDrawer")){e.stopPropagation();msDrawerClose()}},true);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&(document.getElementById("msDrawer")||document.getElementById("hzQa"))){e.stopPropagation();msDrawerClose()}},true);
 /* PROJECT NOTE (Nemesis, single file)
    Done: M0 foundation (nemesis_db, Gemini adapter, backup). M1 Canon library, new-novel sheet, Ledger entries, AI proposals. M2 layered Plan with tier-gated approval and reject impact. M2.1 scope controls (target length, words per chapter, pacing). M3 prose preferences, story bible from the plan, Floor scene writing with versions and checks.
    M4: Knowledge ledger (facts plus who holds each one; approved facts only; the Writer is told what each character knows and what stays hidden; every scene is checked for early reveals and characters acting on things they never learned; knowledge rows follow approved scenes only). Repetition guard (the previous scene's ending and the chapter's earlier summaries go to the Writer; a code overlap check triggers one automatic rewrite, then a flag; the planner is told scenes in a chapter must differ). Checkpoint and resume (jobs_local). Button spacing fixes.
@@ -1458,13 +1467,13 @@ const AVOID0=["a testament to","couldn't help but","could not help but","shiver 
 const PSEG={pov:[["first","First person"],["third","Third limited"],["omni","Omniscient"]],tense:[["past","Past"],["present","Present"]],rhythm:[["short","Short"],["mixed","Mixed"],["long","Long"]],dialogue:[["sparse","Sparse"],["balanced","Balanced"],["heavy","Heavy"]],density:[["lean","Lean"],["balanced","Balanced"],["rich","Rich"]],monologue:[["rare","Rare"],["moderate","Moderate"],["frequent","Frequent"]],figurative:[["sparse","Sparse"],["moderate","Moderate"],["rich","Rich"]],register:[["plain","Plain"],["natural","Natural"],["literary","Literary"]]};
 const PLAB={pov:"Point of view",tense:"Tense",rhythm:"Sentence rhythm",dialogue:"Dialogue",density:"Description",monologue:"Inner thoughts",figurative:"Figurative language",register:"Language level"};
 const PDEF={pov:"third",tense:"past",rhythm:"mixed",dialogue:"balanced",density:"balanced",monologue:"moderate",figurative:"moderate",register:"natural"};
-const proseOf=n=>{const q=(n&&n.prose)||{},o=Object.assign({},PDEF,{povMain:"",povSecond:"",notes:"",tone:"",narr:"",review:true,avoid:AVOID0.slice()},q);delete o.voiceSample;delete o.voiceGuide;if(n&&n.prose&&q.preset===undefined)o.preset="custom";return o};
+const proseOf=n=>{const q=(n&&n.prose)||{},o=Object.assign({},PDEF,{povMain:"",povSecond:"",notes:"",tone:"",narr:"",review:false,avoid:AVOID0.slice()},q);delete o.voiceSample;delete o.voiceGuide;if(n&&n.prose&&q.preset===undefined)o.preset="custom";return o};
 const wc=t=>(String(t||"").trim().match(/\S+/g)||[]).length;
 const segH=(k,cur)=>'<div class="field"><label>'+PLAB[k]+'</label><div class="seg-control" data-pk="'+k+'">'+PSEG[k].map(x=>'<button type="button" data-v="'+x[0]+'"'+(x[0]===cur?' class="active"':'')+'>'+x[1]+'</button>').join("")+'</div></div>';
 const PRLIM=600;
 function readProse(){
   const p={};$$("[data-pk]").forEach(b=>{const a=b.querySelector(".active");p[b.dataset.pk]=a?a.dataset.v:PDEF[b.dataset.pk]});
-  p.review=$("#prRv")?$("#prRv").checked:true;p.notes=$("#prN").value.trim();p.tone=$("#prT").value.trim();p.narr=$("#prNv").value.trim();p.povMain=$("#prV")?$("#prV").value.trim().slice(0,60):"";p.povSecond=$("#prV2")?$("#prV2").value.trim().slice(0,60):"";
+  p.review=$("#prRv")?$("#prRv").checked:false;p.notes=$("#prN").value.trim();p.tone=$("#prT").value.trim();p.narr=$("#prNv").value.trim();p.povMain=$("#prV")?$("#prV").value.trim().slice(0,60):"";p.povSecond=$("#prV2")?$("#prV2").value.trim().slice(0,60):"";
   p.preset=presetOf(p);
   p.avoid=[...new Set($("#prA").value.split("\n").map(x=>x.trim()).filter(Boolean))];
   if(p.tone.length>PRLIM||p.narr.length>PRLIM||p.notes.length>PRLIM){toast("Each of the three text boxes allows "+PRLIM+" characters.");return null}
@@ -1679,7 +1688,9 @@ async function peLoop(n,text,ev,vp,pace){
 const peStore=(ev,lp)=>ev&&ev.ok?{ran:true,findings:ev.findings,attempts:lp?lp.attempts:[],revised:!!(lp&&lp.changed),at:Date.now()}:{ran:false,failed:!!ev};
 /* ---------- Humanizer H1: a working copy you direct, one Prose Check engine, findings you can act on ---------- */
 const SYS_H="You are a line editor helping an author make an AI-drafted scene read like natural, human fiction. You protect the meaning, the characters and the purpose of the scene, and you change only the wording. You judge every habit in its context: a phrase or device that works in its place is left alone. Return only the JSON asked for.";
-const HZ_CATS={prefs:"Your prose preferences",habit:"Stylistic habit",dialogue:"Dialogue",pacing:"Pacing and clarity",word:"Word choice",voice:"Character voice",excess:"Excess"};
+const HZ_CATS={spelling:"Spelling and typos",grammar:"Grammar and punctuation",tense:"Tense and point of view",clarity:"Clarity",repetition:"Repetition",style:"Style",dialogue:"Dialogue",voice:"Character voice",word:"Word choice",excess:"Craft",continuity:"Possible continuity",prefs:"Your prose preferences"};
+const HZ_MECH=["spelling","grammar","tense"];
+const HZ_SECS=[["spelling","Spelling and typos"],["grammar","Grammar and punctuation"],["tense","Tense and point of view"],["clarity","Clarity issues"],["repetition","Repetition"],["style","Style suggestions"],["excess","Craft opportunities"],["dialogue","Dialogue notes"],["voice","Character voice"],["word","Word choice"],["continuity","Possible continuity issues"]];
 const HZ_PAT=[
  ["\\b(?:heart|pulse)\\s+(?:hammer|pound|rac|thunder|drum|skipp?|stutter)\\w*","body cliche"],["\\bjaw\\s+(?:tighten|clench|lock|set|flex)\\w*","body cliche"],["\\bknuckles\\s+(?:white|whiten)\\w*","body cliche"],
  ["\\bbreath\\s+(?:she|he|they|I)\\s+(?:didn['\u2019]t|did not)\\s+know","stock phrase"],["\\bsomething\\s+(?:shifted|changed|stirred|broke|snapped|flickered)\\b","vague shift"],
@@ -1701,15 +1712,30 @@ const hzParas=t=>String(t||"").split(/\n+/).map(x=>x.trim()).filter(Boolean);
 const hzKey=(q,c)=>"hz:"+evNorm(q).slice(0,50);
 /* find the quote in the text, tolerant of curly quotes, and return the exact stretch as written */
 function hzFind(text,quote){
-  const f=s=>String(s).replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"'),T=f(text),Q=f(quote).trim();if(Q.length<4)return null;
-  let i=T.indexOf(Q);if(i<0)return null;let n=0,j=-1;while((j=T.indexOf(Q,j+1))>=0)n++;
-  return{exact:String(text).slice(i,i+Q.length),at:i,occ:n}}
+  const T=String(text),map=[];let N="";
+  for(let i=0;i<T.length;i++){let c=T[i];if(c==="*")continue;if(c==="\u2018"||c==="\u2019")c="'";else if(c==="\u201c"||c==="\u201d")c='"';else if(c==="\u2026"){for(const x of "..."){N+=x;map.push(i)}continue}else if(c==="\u2013"||c==="\u2014")c="-";else if(/\s/.test(c)){if(N.length&&N[N.length-1]===" ")continue;c=" "}N+=c;map.push(i)}
+  const Q=String(quote||"").replace(/\*/g,"").replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\u2026/g,"...").replace(/[\u2013\u2014]/g,"-").replace(/\s+/g," ").trim();
+  if(Q.length<3)return null;let i=N.indexOf(Q);if(i<0)return null;let n=0,j=-1;while((j=N.indexOf(Q,j+1))>=0)n++;
+  const a=map[i],b=map[i+Q.length-1]+1;return{exact:T.slice(a,b),at:a,occ:n}}
 function hzMake(f,text,src){
   f=f||{};const hit=hzFind(text,f.quote);if(!hit)return null;
-  const cat=HZ_CATS[f.cat]?f.cat:"habit",rep=typeof f.replacement==="string"?f.replacement.replace(/\u2014/g,","):null,instr=clip(String(f.instruction||""),200),
-   opts=arr0(f.options).map(x=>String(x).replace(/\u2014/g,",")).filter(x=>x&&x!==rep&&x!==hit.exact&&wc(x)<=40).slice(0,3),sev=PE_SEV.includes(String(f.sev).toLowerCase())?String(f.sev).toLowerCase():"minor";
-  if(rep===null&&!has(instr))return null;
-  return{id:uid(),dim:"prose",cat,quote:hit.exact,rep,instr,opts,why:clip(String(f.why||f.what||""),360),sev,occ:hit.occ,safe:f.safe===true&&rep!==null&&hit.occ===1&&wc(hit.exact)<=12&&cat!=="dialogue"&&wc(rep)<=24,status:"open",src:src||"ai",key:hzKey(hit.exact,cat)}}
+  const cat=HZ_CATS[f.cat]?f.cat:"style",rep=typeof f.replacement==="string"?f.replacement.replace(/\u2014/g,",").trim():null,instr=clip(String(f.instruction||""),200),
+   opts=arr0(f.options).map(x=>String(x).replace(/\u2014/g,",")).filter(x=>x&&x!==rep&&x!==hit.exact&&wc(x)<=40).slice(0,3),sev=PE_SEV.includes(String(f.sev).toLowerCase())?String(f.sev).toLowerCase():(HZ_MECH.includes(cat)?"drift":"minor");
+  if(rep===null&&!has(instr))return null;if(rep!==null&&rep===hit.exact)return null;
+  return{id:uid(),dim:"prose",cat,quote:hit.exact,rep,instr,opts,why:clip(String(f.why||f.what||""),360),sev,occ:hit.occ,safe:HZ_MECH.includes(cat)&&rep!==null&&rep!==""&&hit.occ===1&&wc(hit.exact)<=12&&wc(rep)<=16,status:"open",src:src||"ai",key:hzKey(hit.exact,cat)}}
+const HZ_RULES="How to write each line: the quote must be copied exactly from the text and be the SMALLEST stretch of words that contains the problem, plus a word or two of neighbouring text so it can be found, normally 2 to 8 words and never over 12. The text after -> must be the corrected version of that exact quoted stretch, so it can be pasted straight in its place. If a problem cannot be fixed by swapping the quoted words, write the quote, then ->, then a short instruction in square brackets, for example [make clear who is speaking]. Put the reason in round brackets at the very end of the line and nowhere else. Copy punctuation exactly as it appears, leave out any ** or other formatting symbols, never use an em dash in a replacement, and never invent a quote.";
+function hzParse(txt){
+  const out=[];let cat="style";const names=HZ_SECS.map(x=>[x[0],x[1].toLowerCase()]);
+  String(txt||"").split(/\n/).forEach(raw=>{
+    const l=raw.replace(/^[\s>*#\-\d.)]+/,"").trim();if(!l)return;
+    const m=l.match(/^["\u201c](.+?)["\u201d]\s*(?:->|\u2192|=>)\s*(.*)$/);
+    if(!m){const low=l.toLowerCase().replace(/[:*]/g,"").trim(),h=names.find(x=>low===x[1]||low.startsWith(x[1]));if(h)cat=h[0];return}
+    let rest=m[2].trim(),why="";const rm=rest.match(/\(([^()]*)\)\s*$/);if(rm){why=rm[1].trim();rest=rest.slice(0,rm.index).trim()}
+    let rep=null,instr="";
+    if(/^\[.*\]$/.test(rest))instr=rest.slice(1,-1).trim();
+    else{if(!/^["\u201c\u2018']/.test(m[1].trim()))rest=rest.replace(/^["\u201c]/,"").replace(/["\u201d]$/,"");rest=rest.trim();if(/^\(?(remove|delete|cut|nothing)\)?$/i.test(rest))rest="";rep=rest}
+    out.push({cat,quote:m[1],replacement:rep,instruction:instr,why})});
+  return out}
 function hzNewCopy(rec,cur,keep){
   const seeded=arr0(cur.qa&&cur.qa.prose&&cur.qa.prose.findings).filter(f=>f.verified&&!f.intentional&&!arr0(cur.qa.dismissed).includes(peKey(f))).map(f=>hzMake({cat:"prefs",quote:f.evidence,instruction:f.fix||"Change this passage so it follows your settings.",why:f.what,sev:f.sev},cur.text,"review")).filter(Boolean);
   const kk=new Set(arr0(keep).map(x=>x.key));
@@ -1732,6 +1758,135 @@ function hzUndo(hz,f){
   if(f.to===""){toast("A removed passage cannot be put back automatically. Use Edit working copy or Reset.");return false}
   const r=hzSplice(hz.text,f.to,f.from);if(!r){toast("The text around it has changed, so this cannot be undone here.");return false}
   hz.text=r.text;f.status="open";f.stale=false;return true}
+/* ---------- Humanizer H2: composer, Quick Actions, rewrite proposals and advice on the working copy ---------- */
+let hzSel=null,hzDraft="",hzBusy=null;
+const SYS_A="You are a skilled fiction editor working for the author of an AI-drafted scene. You protect the author's meaning, characters and voice. You are direct and specific, you quote exact words when you point at something, and you never use an em dash.";
+const HZ_QA=[
+ [0,"sparkles","Rewrite more naturally","natural",1],[0,"edit","Tighten it","tighten",1],[0,"chat","Make the dialogue sound spoken","dialogue",1],[0,"search","Show it, do not explain it","show",1],
+ [1,"search","Assess this passage","assess",0],[1,"compass","Analyze point of view","pov",0],[1,"edit","Analyze prose and voice","prose",0],[1,"chat","Analyze dialogue","dialogueA",0],[1,"rows","Analyze pacing","pacing",0],
+ [2,"zap","Brainstorm ideas for this scene","brainstorm",0],[2,"users","Explore a character","explore",0,1],[2,"users","Strengthen a character's voice","voice",0,1]];
+const HZ_QG=[["Edit the selection","Select a passage in Working copy first. Each one proposes a rewrite of just that passage. Nothing changes until you tap Apply, and you can try again, edit it yourself or discard it."],["Assess and analyze","Advice only. It reads the selection, or the whole scene if nothing is selected. Nothing in your text changes."],["Explore","Ideas and character work. Advice only, and nothing in your text changes."]];
+const HZ_RW={natural:"Rewrite the passage so it reads the way a person would write it: plain, specific, with a natural rhythm. Remove stock phrases, decorative similes, feelings that are explained after they were shown, and filler beats.",tighten:"Tighten the passage: cut what repeats or slows it down, keep every event and the voice. The result should be clearly shorter.",dialogue:"Make the spoken lines sound like real speech: contractions, interruptions, indirectness where it fits, each speaker distinct according to the notes. Do not change what is said in substance or who says it, and keep the narration around it.",show:"Wherever the passage names a feeling or explains what something means, replace it with a concrete action, detail or line of thought. Keep the length about the same."};
+const HZ_AD={
+ assess:"Assess this passage the way a trusted editor would. Plain text. Put each section name on its own line, then bullets starting with \"- \". Only sections that have something to say, in this order: Matches the scene plan and story notes; May clash with the plan, the notes or earlier text; Voice and pacing; Craft. Quote the exact words you are pointing at. Do not rewrite anything.",
+ pov:["point of view","Whose head we are in, how consistently, how close or distant the narration sits, what the narrator can know, slips into other minds or into the wrong tense, and whether the choice serves this scene."],
+ prose:["prose and voice","Sentence rhythm and variety, imagery and figurative language, word choice and register, repeated habits, and whether the voice stays consistent and sounds like a person."],
+ dialogueA:["dialogue and characterization","Whether each speaker is distinct, whether the talk carries subtext and movement, whether it earns its space, whether exposition feels natural, and attribution clarity."],
+ pacing:["pacing and narrative execution","Where time speeds up or slows down and why, escalation, how information is released, the balance of description, action and interior thought, and transitions."]};
+function hzSelUse(hz){
+  if(!hzSel)return null;const t=hz.text;if(t.slice(hzSel.s,hzSel.e)===hzSel.text)return{text:hzSel.text,s:hzSel.s};
+  const hit=hzFind(t,hzSel.text);return hit&&hit.occ===1?{text:hit.exact,s:hit.at}:null}
+function hzChipHtml(){const sel=hzSel&&wc(hzSel.text)>0;return icon(sel?"edit":"book",15)+'<span class="t">'+(sel?"Selection: “"+esc(clip(hzSel.text.replace(/\s+/g," ").trim(),24))+"”":"Whole scene")+'</span>'}
+function hzChip(){const c=document.querySelector("[data-hzchip]");if(c)c.innerHTML=hzChipHtml();const m=document.querySelector("[data-hzmode]");if(m)m.textContent=hzSel&&!/\?\s*$/.test(hzDraft.trim())?"Will rewrite it":"Will advise"}
+document.addEventListener("selectionchange",()=>{const a=document.activeElement;if(!a||a.id!=="hzT")return;const s=a.selectionStart,e=a.selectionEnd;if(e-s>=3){hzSel={s,e,text:a.value.slice(s,e)};hzChip()}});
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="hzIn"){hzDraft=e.target.value;const b=document.querySelector("[data-do=hzsend]");if(b)b.classList.toggle("on",!!hzDraft.trim());hzChip()}});
+function hzComposer(){
+  return'<div class="ask-card hz-comp"><textarea id="hzIn" rows="1" aria-label="Message to Gemini about this scene" placeholder="Tell Gemini what to do with the selection, or ask about the scene...">'+esc(hzDraft)+'</textarea><div class="ask-bar"><button class="btn ghost ask-plus" data-do="hzplus" aria-label="Quick Actions">'+icon("plus",22)+'</button><button class="ask-chip" data-do="hzchip" data-hzchip aria-label="What Gemini works on">'+hzChipHtml()+'</button><span class="hz-mode" data-hzmode>'+(hzSel&&!/\?\s*$/.test(hzDraft.trim())?"Will rewrite it":"Will advise")+'</span><button class="btn ask-send'+(hzDraft.trim()?" on":"")+'" data-do="hzsend" aria-label="Send">'+icon("send",18)+'</button></div></div>'}
+function hzWarn(orig,out,key){
+  const w=[],names=t=>new Set((String(t).match(/(?<=[a-z,;] )[A-Z][a-z]{2,}\b/g)||[])),nums=t=>(String(t).match(/\d+/g)||[]).join(",");
+  names(orig).forEach(x=>{if(!new RegExp("\\b"+x+"\\b").test(out))w.push("The name or word \""+x+"\" is gone.")});
+  if(nums(orig)!==nums(out))w.push("The numbers in it changed.");
+  const a=wc(orig),b=wc(out);if(key!=="tighten"&&key!=="show"&&(b<a*.5||b>a*1.8))w.push("The length changed a lot ("+a+" to "+b+" words).");
+  const q=t=>(String(t).match(/["“”]/g)||[]).length;if(q(orig)!==q(out)&&key!=="dialogue")w.push("The spoken lines were changed.");
+  return w.slice(0,4)}
+async function hzAssist(pid,spec){
+  await hzEdit(pid,()=>{hzSub.v="results"});
+  const {n,s,rec,cur}=await sceneCur(pid),hz=hzGet(rec,cur);if(!hz)return;
+  const sel=hzSelUse(hz),rw=spec.mode==="rewrite";
+  if(rw&&!sel){toast("Select a passage in Working copy first.");hzSub.v="copy";return hzRefresh(pid)}
+  hzBusy=spec.label;await hzRefresh(pid);
+  const bible=(await bibleFor(n,s)).join("\n"),p=proseOf(n),vp=vpOf(n,s),tail="\n\nThe scene: "+briefText(s)+(bible?"\n\nCharacters and story notes:\n"+clip(bible,2600):"")+(hz.usePrefs?"\n\nThe author's prose preferences:\n"+proseBlock(p,pacingOf(n),vp):"")+"\n\nFULL SCENE:\n"+clip(hz.text,9000);
+  let pr="Task: Humanize assist.\n";
+  if(rw){
+    const inst=spec.key==="instr"?"Do what the author asks with the passage. THE AUTHOR'S INSTRUCTION: "+spec.instr:HZ_RW[spec.key];
+    pr+="Rewrite ONE passage of a scene.\n"+inst+"\nKeep the meaning, events, names, numbers, tense, point of view and the characters' voices. Add no new facts. Keep the same paragraph breaks. Return ONLY the rewritten passage, with no quotation marks around it and no commentary. Never use an em dash.\n\nTHE PASSAGE:\n"+sel.text+tail}
+  else{
+    const target=sel?"this selected passage (the rest of the scene is context)":"the whole scene";
+    if(spec.key==="assess")pr+=HZ_AD.assess+"\n\nAssess "+target+"."
+    else if(HZ_AD[spec.key]&&Array.isArray(HZ_AD[spec.key])){const d=HZ_AD[spec.key];pr+="Analyze the "+d[0]+" of "+target+".\nThe centre of this analysis: "+d[1]+" Stay inside that centre. Say what works as well as what does not, quote the exact words you point at, and give suggestions only. Do not rewrite the scene. Plain text with short bullets."+(spec.key==="pov"?"\nThe author's chosen point of view: "+(p.pov||"not set")+", tense: "+(p.tense||"not set")+".":"")}
+    else if(spec.key==="brainstorm")pr+="Brainstorm five to seven distinct ideas to improve or deepen "+target+": moments, beats, images, lines or reversals that fit the scene's purpose and the notes. Label them as your ideas, keep each to one or two sentences, and do not rewrite the scene."
+    else if(spec.key==="explore")pr+="Explore "+spec.char+" in "+target+": what they want here, what they hide, how they behave compared with the notes, where they feel flat or like a tool of the plot, and three specific moves that would make them more of a person. Quote exact words. Suggestions only."
+    else if(spec.key==="voice")pr+="Strengthen "+spec.char+"'s voice in "+target+": quote up to three of their lines or thoughts, say how they sound now, how they should sound according to the notes, and show three short rewritten examples. Suggestions only; do not rewrite the whole scene."
+    else pr+="Answer the author's question about "+target+" directly and specifically, quoting exact words where useful. Suggestions only; do not rewrite the scene. THE QUESTION: "+spec.instr;
+    if(sel)pr+="\n\nTHE SELECTED PASSAGE:\n"+sel.text;pr+=tail}
+  let out="";try{const r=await generate(pr,{system:SYS_A,temperature:rw?.7:.5,timeoutMs:90000});out=String(r.text||"").replace(/\u2014/g,",").trim()}catch(e){}
+  hzBusy=null;
+  if(!out){toast("That did not come back. Try again.","error");return hzRefresh(pid)}
+  const item={id:uid(),mode:spec.mode,key:spec.key,label:spec.label,spec,out:rw?out.replace(/^["“]|["”]$/g,"").trim():out,sel:sel?{text:sel.text,s:sel.s}:null,warn:rw?hzWarn(sel.text,out,spec.key):[],status:"proposed",at:Date.now()};
+  await hzEdit(pid,h=>{h.notes=[item].concat(arr0(h.notes).filter(x=>!(spec.replace&&x.id===spec.replace))).slice(0,12)})}
+function hzNoteHtml(it){
+  const head='<div class="hz-head"><span class="pill'+(it.mode==="rewrite"?"":" voice")+'">'+esc(it.label)+'</span>'+(it.sel?'<span class="field-hint" style="margin:0">on the selection</span>':'')+'</div>';
+  if(it.mode!=="rewrite")return'<div class="hz-card">'+head+'<div class="ask-b hz-ad">'+askText(it.out)+'</div><div class="hz-act"><button class="btn ghost" data-do="hzdismiss" data-id="'+it.id+'">Dismiss</button></div></div>';
+  if(it.status==="applied")return'<div class="hz-card done">'+head+'<div class="hz-q">'+esc(it.from)+'</div><div class="hz-arrow">now reads</div><div class="hz-r">'+esc(it.to)+'</div><div class="hz-act"><span class="field-hint" style="margin:0;flex:1">Applied to the working copy.</span><button class="btn ghost" data-do="hzundon" data-id="'+it.id+'"'+(it.stale?" disabled":"")+'>Undo</button></div></div>';
+  return'<div class="hz-card">'+head+'<div class="hz-arrow">before</div><div class="hz-q">'+esc(it.sel.text)+'</div><div class="hz-arrow">proposed</div><div class="hz-r">'+esc(it.out)+'</div>'+it.warn.map(w=>'<div class="field-hint warn" style="margin:6px 0 0">'+esc(w)+'</div>').join("")+'<div class="hz-act"><button class="btn primary" data-do="hzapplyn" data-id="'+it.id+'">Apply</button><button class="btn ghost" data-do="hzretry" data-id="'+it.id+'">Try another</button><button class="btn ghost" data-do="hzdiscard" data-id="'+it.id+'">Discard</button></div></div>'}
+function hzResults(hz){
+  const ns=arr0(hz.notes);let h='';
+  if(hzBusy)h+='<div class="hz-card"><div class="ask-think"><span class="spinner dark" aria-hidden="true"></span> '+esc(hzBusy)+'...</div></div>';
+  h+=ns.map(hzNoteHtml).join("");
+  if(!ns.length&&!hzBusy)h='<p class="field-hint" style="margin:12px 0">Nothing here yet. Tap + for Quick Actions, or type to Gemini. With a passage selected in Working copy it proposes a rewrite. With nothing selected it advises on the scene.</p>';
+  return h}
+function hzQaOpen(){
+  msDrawerClose();
+  const g=HZ_QG.map((gr,gi)=>'<div class="qa-grp"><div class="qa-gh"><span>'+gr[0]+'</span><div class="field-hint help">'+esc(gr[1])+'</div></div><div class="qa-card">'+HZ_QA.map((q,i)=>q[0]===gi?'<button class="qa-row" data-do="hzqa" data-id="'+i+'">'+icon(q[1],22)+'<span>'+esc(q[2])+'</span></button>':"").join("")+'</div></div>').join("");
+  const w=document.createElement("div");w.id="hzQa";w.className="ms-dw";
+  w.innerHTML='<div class="ms-scrim" data-do="msdclose"></div><div class="hz-qa" role="dialog" aria-modal="true" aria-label="Quick Actions"><div class="ms-dhead"><h3>Quick Actions</h3><button class="btn ghost back-sm" data-do="msdclose" aria-label="Close Quick Actions">'+icon("close",16)+'</button></div><div style="padding:0 4px">'+g+'</div></div>';
+  document.body.appendChild(w)}
+async function hzQaRun(i,charName){
+  const q=HZ_QA[i];if(!q)return;
+  if(q[5]&&!charName){
+    const {s}=await sceneCur(scOpen),names=arr0(s&&s.participants);if(!names.length){toast("This scene has no named characters to pick from.");return}
+    const w=document.getElementById("hzQa");if(!w)return;w.querySelector(".hz-qa").innerHTML='<div class="ms-dhead"><h3>'+esc(q[2])+'</h3><button class="btn ghost back-sm" data-do="msdclose" aria-label="Close">'+icon("close",16)+'</button></div><div style="padding:0 4px"><div class="qa-card">'+names.map(nm=>'<button class="qa-row" data-do="hzqc" data-id="'+i+'" data-name="'+esc(nm)+'">'+icon("users",22)+'<span>'+esc(nm)+'</span></button>').join("")+'</div></div>';return}
+  msDrawerClose();
+  if(q[4]&&!hzSel){hzSub.v="copy";toast("Select a passage in Working copy first, then tap + again.");return hzRefresh(scOpen)}
+  return hzAssist(scOpen,{key:q[3],label:q[2]+(charName?": "+charName:""),mode:q[4]?"rewrite":"advise",char:charName})}
+
+/* ---------- Humanizer H3: the narrative dimension. Does the working copy deliver the plan? Judged separately from the prose. ---------- */
+const SYS_P="You are a story editor. You judge whether a scene delivers what the author planned, using only the plan, the notes and the text given. You never judge wording or style: another check does that. You respect that the author may depart from the plan on purpose, and you never use an em dash. Return only the JSON asked for.";
+const HZ_PC={purpose:"Purpose",beat:"Beats",motivation:"Motivation",behaviour:"Behaviour",continuity:"Continuity",knowledge:"What characters know",effect:"Intended effect"};
+const HZ_VL={met:"Met",partly:"Partly met",not:"Not met"},HZ_BL={done:"Done",partial:"Partly",missing:"Missing",changed:"Changed"};
+const hzVerd=v=>{v=String(v||"").toLowerCase();return/^met|yes|deliver/.test(v)?"met":/part/.test(v)?"partly":/^not|no|miss|fail/.test(v)?"not":null};
+const hzVpill=v=>v==="met"?"canon":v==="partly"?"voice":"alert";
+function hzPMake(f,text){
+  f=f||{};const what=clip(String(f.what||""),300).replace(/\u2014/g,",");if(!has(what))return null;
+  const cat=HZ_PC[f.cat]?f.cat:"purpose",hit=has(f.quote)?hzFind(text,f.quote):null;
+  return{id:uid(),dim:"narrative",cat,quote:hit?hit.exact:"",what,why:clip(String(f.why||""),360).replace(/\u2014/g,","),fix:clip(String(f.fix||""),240).replace(/\u2014/g,","),sev:PE_SEV.includes(String(f.sev).toLowerCase())?String(f.sev).toLowerCase():"minor",status:"open",key:"pc:"+cat+":"+evNorm(what).slice(0,50)}}
+async function hzPlanCheck(pid){
+  return hzEdit(pid,async(hz,{n,s,rec,cur})=>{
+    const D=await floorData(n),X=sceneCtx(n,D,s),K=await kbContext(n,D,s),lcb=ledgerCheckBlock(await ledgerCtx(n,D,s)),kb=kbCheckBlock(K),pf=await profFor(n,s),bible=(await bibleFor(n,s)).join("\n"),beats=arr0(rec.beats&&rec.beats.list);
+    const pr="Task: Humanize plan check.\nA scene was written from a plan. Decide whether this version of the scene delivers what was planned. Judge the story, not the wording.\n\nTHE PLAN FOR THIS SCENE:\n"+X.head+(X.prev.length?"\n\nEarlier scenes:\n"+X.prev.join("\n"):"")
+     +(beats.length?"\n\nPossible beats offered before writing. They are possibilities, not requirements; a scene may depart from them on purpose:\n"+beats.map((b,i)=>(i+1)+". "+(typeof b==="string"?b:b.text||b.beat||"")).join("\n"):"")
+     +(kb?"\n\nTracked information:\n"+kb:"")+(pf.lines.length?"\n\nCharacter profiles:\n"+pf.lines.join("\n"):"")+(bible?"\n\nCharacters and story notes:\n"+clip(bible,2600):"")+lcb
+     +"\n\nTHE SCENE TEXT (the author's current working copy):\n"+clip(hz.text,9000)
+     +"\n\nReturn JSON: {\"purpose\":{\"verdict\":\"met, partly or not\",\"note\":\"one or two sentences on whether the scene does what its situation and question set out\"},\"effect\":{\"verdict\":\"met, partly or not\",\"note\":\"the emotional and narrative effect the plan intends against what the text actually delivers\"},\"beats\":[{\"beat\":\"short label\",\"status\":\"done, partial, missing or changed\",\"note\":\"short\"}],\"findings\":[{\"cat\":\"one of purpose, beat, motivation, behaviour, continuity, knowledge, effect\",\"quote\":\"exact words from the scene text that show the problem, or an empty string if it is about something missing\",\"what\":\"what is wrong, in one or two plain sentences\",\"why\":\"why it matters to this scene\",\"fix\":\"a short direction for repairing it without changing the rest\",\"sev\":\"minor, drift or serious\"}]}"
+     +"\nRules: Report where the scene falls short of its purpose or intended effect, where a character acts against their motivation or profile, where something contradicts the plan, the notes, earlier scenes or what a character could know, and where a planned beat the scene needed is missing. Do not penalise a departure that serves the scene, a quiet scene that shifts mood or understanding, or a beat the author may have dropped on purpose. Never comment on prose style. At most 8 findings; an empty list is right when the scene delivers.";
+    const r=await generateJson(pr,{system:SYS_P,tries:1,timeoutMs:85000}).catch(()=>null),d=r&&r.data;
+    if(!d||typeof d!=="object"){toast("The plan check did not run. Try again later.","error");return}
+    const old=arr0(hz.plan&&hz.plan.findings),kept=new Set(old.filter(f=>f.status==="kept").map(f=>f.key)),fs=[];
+    arr0(d.findings).slice(0,8).forEach(f=>{const m=hzPMake(f,hz.text);if(m&&!fs.some(x=>x.key===m.key)){if(kept.has(m.key))m.status="kept";fs.push(m)}});
+    const vd=x=>x&&typeof x==="object"?{v:hzVerd(x.verdict),note:clip(String(x.note||""),300).replace(/\u2014/g,",")}:{v:null,note:""};
+    hz.plan={at:Date.now(),h:hzH(hz.text),purpose:vd(d.purpose),effect:vd(d.effect),beats:arr0(d.beats).slice(0,12).map(b=>({beat:clip(String(b&&b.beat||""),90),status:HZ_BL[String(b&&b.status||"").toLowerCase()]?String(b.status).toLowerCase():"partial",note:clip(String(b&&b.note||""),160).replace(/\u2014/g,",")})).filter(b=>has(b.beat)),findings:fs};
+    hzSub.v="plan";toast(fs.filter(f=>f.status==="open").length?fs.filter(f=>f.status==="open").length+" to look at in Plan.":"The scene delivers its plan.")})}
+function hzPCard(f,hz){
+  const u=hzUi.get(f.id)||{},head='<div class="hz-head"><span class="pill voice">Plan</span><span class="pill">'+esc(HZ_PC[f.cat])+'</span><span class="pill'+(f.sev==="serious"?" alert":"")+'">'+esc(f.sev)+'</span></div>';
+  if(f.status==="kept")return'<div class="hz-card done">'+head+'<div class="hz-q">'+esc(f.what)+'</div><div class="hz-act"><span class="field-hint" style="margin:0;flex:1">Kept as is. It will not be raised again.</span><button class="btn ghost" data-do="hzpreopen" data-id="'+f.id+'">Raise again</button></div></div>';
+  let h='<div class="hz-card">'+head+(f.quote?'<div class="hz-q">'+esc(f.quote)+'</div>':'')+'<div style="margin-top:8px;font-size:15px;line-height:1.5">'+esc(f.what)+'</div>';
+  if(has(f.fix))h+='<div class="field-hint" style="margin:6px 0 0">Direction: '+esc(f.fix)+'</div>';
+  if(u.ex)h+='<div class="field-hint" style="margin:8px 0 0"><b>Why it matters.</b> '+esc(f.why||"No reason was given for this one.")+'</div>';
+  return h+'<div class="hz-act">'+(f.quote?'<button class="btn primary" data-do="hzpfix" data-id="'+f.id+'">Propose a fix</button>':'<button class="btn primary" data-do="hzpask" data-id="'+f.id+'">Ask Gemini how</button>')+'<button class="btn ghost" data-do="hzpex" data-id="'+f.id+'">'+(u.ex?"Hide why":"Explain")+'</button><button class="btn ghost" data-do="hzped">Edit it myself</button><button class="btn ghost" data-do="hzpkeep" data-id="'+f.id+'">Keep as is</button></div></div>'}
+function hzPlanHtml(hz){
+  const P=hz.plan;
+  if(!P)return'<p class="field-hint" style="margin:12px 0">Not checked yet. "Check against the plan" asks whether this version still delivers what the scene was planned to do: its purpose, its beats, what the characters want and know, and the effect it is meant to have. It does not look at the wording. That is Prose Check, and the two results are kept apart on purpose.</p>';
+  const live=P.findings.filter(f=>f.status==="open"&&(!f.quote||hz.text.includes(f.quote))),old=P.findings.filter(f=>f.status==="open"&&f.quote&&!hz.text.includes(f.quote)),kept=P.findings.filter(f=>f.status==="kept");
+  let h='';
+  if(P.h!==hzH(hz.text))h+='<div class="field-hint warn" style="margin:0 0 10px">The working copy has changed since this check. Check again to see where the scene stands now.</div>';
+  const row=(lab,x)=>x&&x.v?'<div style="margin:0 0 8px"><span class="pill '+hzVpill(x.v)+'">'+lab+': '+HZ_VL[x.v]+'</span>'+(has(x.note)?'<div class="field-hint" style="margin:4px 0 0">'+esc(x.note)+'</div>':'')+'</div>':'';
+  h+='<div class="hz-card">'+row("Purpose",P.purpose)+row("Intended effect",P.effect)+(P.beats.length?'<div class="hz-ar">Beats</div>'+P.beats.map(b=>'<div class="hz-bt"><span class="pill '+(b.status==="done"?"canon":b.status==="missing"?"alert":"voice")+'">'+HZ_BL[b.status]+'</span><span>'+esc(b.beat)+(has(b.note)?'<i> '+esc(b.note)+'</i>':'')+'</span></div>').join(""):'<div class="field-hint" style="margin:0">No beat plan was saved for this scene.</div>')+'</div>';
+  if(!live.length)h+='<p class="field-hint" style="margin:12px 0">'+(kept.length?"Nothing left to look at.":"Nothing to flag. The scene delivers its plan.")+'</p>';
+  h+=live.map(f=>hzPCard(f,hz)).join("");
+  if(kept.length)h+='<div class="hz-sec">Kept as is ('+kept.length+')</div>'+kept.map(f=>hzPCard(f,hz)).join("");
+  if(old.length)h+='<details class="hz-det"><summary>Outdated by your edits ('+old.length+')</summary>'+old.map(f=>'<div class="hz-card done"><div class="hz-q">'+esc(f.quote)+'</div><div class="field-hint" style="margin:6px 0 0">'+esc(f.what)+' This passage no longer exists in the working copy.</div></div>').join("")+'</details>';
+  return h}
+
 const hzUi=new Map(),hzSub={v:"findings"};
 const HZ_OPEN=f=>f.status==="open";
 function hzCard(f,hz){
@@ -1745,21 +1900,29 @@ function hzCard(f,hz){
   if(u.ex)h+='<div class="field-hint" style="margin:8px 0 0"><b>Why.</b> '+esc(f.why||"No reason was given for this one.")+'</div>';
   if(u.op&&f.opts.length)h+='<div class="hz-opts">'+f.opts.map((o,i)=>'<button class="btn ghost" data-do="hzopt" data-id="'+f.id+'" data-i="'+i+'">'+esc(o)+'</button>').join("")+'</div>';
   if(u.ed)h+='<div class="field" style="margin:8px 0 0"><label for="hzE'+f.id+'">Your wording for this passage</label><textarea id="hzE'+f.id+'" rows="3">'+esc(f.rep!==null&&f.rep!==""?f.rep:f.quote)+'</textarea></div><div class="hz-act"><button class="btn primary" data-do="hzedsave" data-id="'+f.id+'">Use my wording</button><button class="btn ghost" data-do="hzedx" data-id="'+f.id+'">Cancel</button></div>';
-  h+='<div class="hz-act">'+(f.rep!==null?'<button class="btn primary" data-do="hzapply" data-id="'+f.id+'">Apply</button>':'')+(f.opts.length?'<button class="btn ghost" data-do="hzopts" data-id="'+f.id+'" aria-expanded="'+!!u.op+'">Other options</button>':'')+'<button class="btn ghost" data-do="hzex" data-id="'+f.id+'">'+(u.ex?"Hide why":"Explain")+'</button><button class="btn ghost" data-do="hzed" data-id="'+f.id+'">Edit it myself</button><button class="btn ghost" data-do="hzkeep" data-id="'+f.id+'">Keep as is</button></div></div>';
+  h+='<div class="hz-act">'+(f.rep!==null?'<button class="btn primary" data-do="hzapply" data-id="'+f.id+'">Apply</button>':'')+'<button class="btn ghost" data-do="hzopts" data-id="'+f.id+'" aria-expanded="'+!!u.op+'">Other options</button>'+'<button class="btn ghost" data-do="hzex" data-id="'+f.id+'">'+(u.ex?"Hide why":"Explain")+'</button><button class="btn ghost" data-do="hzed" data-id="'+f.id+'">Edit it myself</button><button class="btn ghost" data-do="hzkeep" data-id="'+f.id+'">Keep as is</button></div></div>';
   return h}
 function hzPanel(rec,cur,n){
   let hz=hzGet(rec,cur),stale=!!(rec.hz&&rec.hz.base!==cur.id&&arr0(rec.hz.findings).some(f=>f.status==='applied'));const fresh=!hz;if(fresh)hz=hzNewCopy(rec,cur,stale?arr0(rec.hz.findings).filter(f=>f.status==="kept"):[]);hzSync(hz);
   const open=hz.findings.filter(HZ_OPEN),done=hz.findings.filter(f=>f.status==="applied"||f.status==="kept"),old=hz.findings.filter(f=>f.status==="outdated"),safe=open.filter(f=>f.safe),changed=hz.text.trim()!==cur.text.trim(),ran=hz.at>0;
-  const sub=hzSub.v==="copy"?"copy":"findings";
+  const sub=["copy","results","plan"].includes(hzSub.v)?hzSub.v:"findings";
   let h='';
   if(stale)h+='<div class="field-hint warn" style="margin:0 0 10px">The scene was changed after this working copy was made, so this is a fresh copy of the current version. Your "Keep as is" choices were carried over. The earlier copy was not used.</div>';
-  h+='<div class="field-hint" style="margin:0 0 10px">A working copy of this scene. The scene itself does not change until you press "Use this version", and then the current text stays in Versions.</div>';
-  h+='<div class="hz-run"><button class="btn primary" data-do="hzrun">'+(ran?"Check what changed":"Run Prose Check")+'</button>'+(safe.length?'<button class="btn ghost" data-do="hzall">Apply all safe ('+safe.length+')</button>':'')+(hz.snap&&hz.snap.after===hz.text?'<button class="btn ghost" data-do="hzallundo">Undo apply all</button>':'')+'</div>';
-  h+='<div class="scw-tabs hz-sub" role="tablist"><button type="button" data-do="hzsub" data-id="findings" class="'+(sub==="findings"?"active":"")+'">Findings'+(open.length?' <span class="count-pill">'+open.length+'</span>':'')+'</button><button type="button" data-do="hzsub" data-id="copy" class="'+(sub==="copy"?"active":"")+'">Working copy</button></div>';
+  h+='<div class="field-hint help" style="margin:0 0 10px">A working copy of this scene. The scene itself does not change until you press "Use this version", and then the current text stays in Versions. Prose Check reads the scene as an editor would, in two passes: one for spelling, grammar and tense, one for clarity, repetition, stock phrases, dialogue, voice and word choice. It does not judge the scene against your Prose Preferences unless you switch that on below.</div>';
+  h+='<div class="hz-run"><button class="btn primary" data-do="hzrun">'+(ran?"Check what changed":"Run Prose Check")+'</button><button class="btn ghost" data-do="hzplan">Check against the plan</button>'+(safe.length?'<button class="btn ghost" data-do="hzall">Apply all safe ('+safe.length+')</button>':'')+(hz.snap&&hz.snap.after===hz.text?'<button class="btn ghost" data-do="hzallundo">Undo apply all</button>':'')+'</div>';
+  h+='<label class="ask-sw hz-sw" for="hzPrefs"><input type="checkbox" id="hzPrefs" data-do="hzprefs"'+(hz.usePrefs?" checked":"")+'><span>Also check against my Prose Preferences</span></label>';
+  if(hz.partial)h+='<div class="field-hint warn" style="margin:0 0 8px">One of the two passes did not run, so this check is incomplete. Run it again.</div>';
+  if(hz.miss)h+='<div class="field-hint" style="margin:0 0 8px">'+hz.miss+(hz.miss===1?" suggestion":" suggestions")+' could not be matched to the exact text and '+(hz.miss===1?"was":"were")+' left out.</div>';
+  const rn=arr0(hz.notes).filter(x=>x.mode!=="rewrite"||x.status==="proposed").length;
+  const pn=hz.plan?hz.plan.findings.filter(f=>f.status==="open"&&(!f.quote||hz.text.includes(f.quote))).length:0;
+  h+=hzComposer();
+  h+='<div class="scw-tabs hz-sub" role="tablist"><button type="button" data-do="hzsub" data-id="findings" class="'+(sub==="findings"?"active":"")+'">Prose'+(open.length?' <span class="count-pill">'+open.length+'</span>':'')+'</button><button type="button" data-do="hzsub" data-id="plan" class="'+(sub==="plan"?"active":"")+'">Plan'+(pn?' <span class="count-pill">'+pn+'</span>':'')+'</button><button type="button" data-do="hzsub" data-id="results" class="'+(sub==="results"?"active":"")+'">Results'+(rn?' <span class="count-pill">'+rn+'</span>':'')+'</button><button type="button" data-do="hzsub" data-id="copy" class="'+(sub==="copy"?"active":"")+'">Copy</button></div>';
+  if(sub==="results")return h+hzResults(hz);
+  if(sub==="plan")return h+hzPlanHtml(hz);
   if(sub==="copy"){
-    h+='<div class="field" style="margin-top:10px"><textarea id="hzT" rows="14" style="line-height:1.6;font-size:16px">'+esc(hz.text)+'</textarea></div><div class="field-hint" style="margin:0 0 8px">'+wc(hz.text)+' words'+(changed?" \u00b7 differs from the current version":" \u00b7 same as the current version")+'</div><div class="hz-act"><button class="btn ghost" data-do="hzsavecopy">Save copy edits</button><button class="btn ghost" data-do="hzreset">Reset to current version</button></div>';
+    h+='<div class="field" style="margin-top:10px"><textarea id="hzT" rows="14" style="line-height:1.6;font-size:16px">'+esc(hz.text)+'</textarea></div><div class="field-hint" style="margin:0 0 8px">Select a passage here, then use the box above to rewrite or assess just that passage. '+wc(hz.text)+' words'+(changed?" \u00b7 differs from the current version":" \u00b7 same as the current version")+'</div><div class="hz-act"><button class="btn ghost" data-do="hzsavecopy">Save copy edits</button><button class="btn ghost" data-do="hzreset">Reset to current version</button></div>';
     return h}
-  if(!ran&&!open.length)h+='<p class="field-hint" style="margin:12px 0">Nothing has been checked yet. Prose Check finds habits and departures from your preferences, judges each in context, and gives you a replacement you can apply, change or keep.</p>';
+  if(!ran&&!open.length)h+='<p class="field-hint" style="margin:12px 0">Nothing has been checked yet. Run Prose Check to find typos, clumsy lines, stock phrases and unnatural dialogue, each with a replacement you can apply, change or keep.</p>';
   if(ran&&!open.length)h+='<p class="field-hint" style="margin:12px 0">'+(done.length?"Nothing left to look at.":"Nothing needs changing. The check found no problems in the working copy.")+'</p>';
   h+=open.sort((a,b)=>PE_SEV.indexOf(b.sev)-PE_SEV.indexOf(a.sev)).map(f=>hzCard(f,hz)).join("");
   if(done.length)h+='<div class="hz-sec">Dealt with ('+done.length+')</div>'+done.map(f=>hzCard(f,hz)).join("");
@@ -1781,24 +1944,25 @@ async function hzEdit(pid,fn){
   const r=await fn(hz,{n,s,rec,cur});hzSync(hz);rec.hz=hz;await dbPut("scenes",rec);await hzRefresh(pid);return r}
 async function hzCheck(pid){
   return hzEdit(pid,async(hz,{n,s,rec,cur})=>{
-    const D=await floorData(n),paras=hzParas(hz.text),done=new Set(hz.checked||[]),changed=hz.checked&&hz.checked.length?paras.filter(x=>!done.has(hzH(x))):paras;
+    const paras=hzParas(hz.text),done=new Set(hz.checked||[]),changed=hz.checked&&hz.checked.length?paras.filter(x=>!done.has(hzH(x))):paras;
     if(!changed.length&&hz.at){toast("Nothing has changed since the last check.");return}
-    const p=proseOf(n),chk=changed.join("\n\n"),cand=hzCandidates(chk,p.avoid),vp=vpOf(n,s),bible=(await bibleFor(n,s)).join("\n"),openNow=hz.findings.filter(HZ_OPEN).map(f=>"- \""+f.quote+"\"").join("\n");
-    const pr="Task: Humanize check.\nThe author is the director of an AI-drafted scene and wants it to read naturally. Find places where the PROSE EXECUTION is weak. Judge only the writing, not the plot: another check handles the plot.\n\nThe author's chosen style and preferences. These are rules; never flag what they allow:\n"+proseBlock(p,pacingOf(n),vp)
-     +(p.avoid.length?"\n\nThe author's avoid-list: "+p.avoid.slice(0,60).join("; "):"")
-     +"\n\nWhat this scene is meant to do (context, do not judge it):\n"+briefText(s)
-     +(bible?"\n\nCharacters and story notes, for judging each character's voice and dialogue:\n"+clip(bible,2600):"")
-     +"\n\nCandidates found by code. These are only places to look. A phrase is not an error just because it is on a list: weigh each in context, and if it works where it stands put it in \"fine\" with the reason.\n"+(cand.length?cand.join("\n"):"(none)")
-     +"\n\nFULL SCENE (read-only context):\n"+clip(hz.text,9000)+"\n\nTEXT TO CHECK (report only inside this part"+(changed.length<paras.length?", which is what changed since the last check":"")+"):\n"+clip(chk,9000)
-     +(openNow?"\n\nAlready raised and still open, do not raise again:\n"+openNow:"")
-     +"\n\nLook for: departures from the author's preferences; repeated constructions and stock phrases; dialogue that sounds written instead of spoken; pacing and clarity problems; vague or ornate word choice; lines that do not sound like the character; unnecessary description, stacked similes, and closing lines that explain or sum up the feeling. Keep what is good.\nReturn JSON: {\"findings\":[{\"cat\":\"one of prefs, habit, dialogue, pacing, word, voice, excess\",\"quote\":\"exact words copied from the text, the smallest stretch containing the problem, normally 2 to 12 words\",\"replacement\":\"words that replace the quote exactly and fit its sentence, or an empty string to remove it, or null if it cannot be fixed by swapping words\",\"instruction\":\"short instruction when replacement is null, otherwise empty\",\"options\":[\"up to two other replacements\"],\"why\":\"one or two plain sentences on what is wrong and what the change does\",\"sev\":\"minor, drift or serious\",\"safe\":true or false}],\"fine\":[{\"quote\":\"exact words\",\"why\":\"why it works here\"}]}"
-     +"\nRules: every quote must be copied exactly from the text. A replacement keeps the meaning, events, names, numbers, tense and point of view, adds no new facts, and never uses an em dash. safe is true only for a small direct swap that cannot change meaning and is not dialogue. At most 14 findings and 6 fine items. An empty findings list is a correct answer when the writing is good.";
-    const r=await generateJson(pr,{system:SYS_H,tries:1,timeoutMs:75000}).catch(()=>null);
-    const d=r&&r.data;if(!d||!Array.isArray(d.findings)){toast("The check did not run. Try again later.","error");return}
-    const live=hz.findings.filter(f=>f.status==="open"||f.status==="kept"),add=[],ov=(x,y)=>{const a=evNorm(x.quote),b=evNorm(y.quote);return a.includes(b)||b.includes(a)};
-    d.findings.slice(0,14).forEach(f=>{const m=hzMake(f,hz.text,"ai");if(m&&!live.some(x=>ov(x,m))&&!add.some(x=>ov(x,m)))add.push(m)});
-    hz.findings=hz.findings.filter(f=>f.status!=="outdated"||false).concat(add);
-    hz.fine=arr0(hz.fine).filter(x=>hz.text.includes(x.quote)).concat(arr0(d.fine).slice(0,6).map(x=>{const hit=hzFind(hz.text,x&&x.quote);return hit?{quote:hit.exact,why:clip(String(x.why||""),240)}:null}).filter(Boolean)).slice(0,10);
+    const p=proseOf(n),chk=changed.join("\n\n"),partial=changed.length<paras.length,cand=hzCandidates(chk,p.avoid),vp=vpOf(n,s),bible=(await bibleFor(n,s)).join("\n"),
+     ctx="\n\nFULL SCENE (read-only context, for who is where and what was said):\n"+clip(hz.text,9000)+"\n\nTEXT TO CHECK (report only inside this part"+(partial?", which is what changed since the last check":"")+"):\n"+clip(chk,9000),
+     avoid=p.avoid.length?"\n\nTHE AUTHOR'S AVOID-LIST (flag every occurrence, with a replacement): "+p.avoid.slice(0,60).join("; "):"",
+     prefs=hz.usePrefs?"\n\nTHE AUTHOR'S CHOSEN PROSE PREFERENCES (also report places that depart from them):\n"+proseBlock(p,pacingOf(n),vp):"";
+    const mech="Task: Humanize mechanics.\nProofread this scene as a careful copy editor. Report only objective mechanical errors. Do NOT rewrite and do NOT change its voice or style. A separate pass handles clarity, style and continuity.\n\nFollow this shape, in plain text (no markdown table, no bold). Only the sections that have findings, in this order: Spelling and typos, Grammar and punctuation, Tense and point of view. Put each section's name on its own line. Under each, list findings in the order they occur, one per line, as: \"exact words from the text\" -> corrected words (reason in a few words).\n\n"+HZ_RULES+"\n\nCheck for: misspellings and typos, wrong or misused words, singular and plural slips, subject-verb agreement, wrong dialogue tag punctuation, missing commas around direct address, comma splices, inconsistent spelling of names, tense slips and point-of-view slips (scene tense: "+(p.tense||"as the story is written")+"). If there is nothing, reply with the single line: No mechanical errors found."+ctx;
+    const edit="Task: Humanize edit.\nRead this scene as a sharp line editor whose job is to make AI-drafted fiction read like a person wrote it. Find every place a reader would stumble, or feel the machine. Do NOT repeat spelling or punctuation fixes (another pass does those). Keep the meaning, events, names, numbers, tense and point of view. Do not add facts.\n\nFollow this shape, in plain text (no markdown table, no bold). Only the sections that have findings, in this order: Clarity issues, Repetition, Style suggestions, Craft opportunities, Dialogue notes, Character voice, Word choice, Possible continuity issues. Put each section's name on its own line. Under each, list findings in the order they occur, one per line, as: \"exact words from the text\" -> suggested wording or [instruction] (reason in a few words).\n\n"+HZ_RULES
+     +"\n\nClarity issues: confusing constructions, unclear who is acting or speaking, unclear positions or movement, unclear description.\nRepetition: repeated words, sentence openers, gestures, constructions or similes, and a beat said twice.\nStyle suggestions: stock phrases and cliches (for example heart hammering, jaw clenching, breath held, a mix of emotions, something shifting), filler beats (for a moment, in that moment), decorative similes and metaphors, feelings explained after they were already shown, closing lines that sum up or moralise, abstract or ornate wording, stacked adjectives and adverbs.\nCraft opportunities: description that slows the scene for no gain, interior thought that repeats what the action already shows, places that tell what could be shown briefly.\nDialogue notes: speech that sounds written instead of spoken, characters who sound alike, stilted exposition, tags and beats that overdo it.\nCharacter voice: lines or thoughts that do not sound like that character, judged only from the notes below.\nWord choice: words too ornate, unusual or imprecise.\nPossible continuity issues: anything that conflicts with the scene brief, the notes below or earlier in the text.\n\nBe thorough. A typical AI-drafted scene has many things worth changing, so list every genuine one a careful editor would change, and nothing invented. Keep what already works."
+     +"\n\nWhat this scene is meant to do (context):\n"+briefText(s)+(bible?"\n\nCharacters and story notes:\n"+clip(bible,2600):"")+avoid+prefs
+     +(cand.length?"\n\nThings the code spotted. Look hard at each and report the ones that are genuinely weak:\n"+cand.join("\n"):"")+ctx;
+    const sys="You are a careful line editor. Return only the plain-text findings in the shape asked.";
+    const run=async pr=>{try{const r=await generate(pr,{system:sys,temperature:.3,timeoutMs:80000});return String(r.text||"")}catch(e){return null}};
+    const [a,b]=await Promise.all([run(mech),run(edit)]);
+    if(a===null&&b===null){toast("The check did not run. Try again later.","error");return}
+    const raw=hzParse(a||"").map(x=>Object.assign(x,{cat:HZ_MECH.includes(x.cat)?x.cat:"grammar"})).concat(hzParse(b||"").filter(x=>!HZ_MECH.includes(x.cat)||true));
+    const live=hz.findings.filter(f=>f.status==="open"||f.status==="kept"),add=[],ov=(x,y)=>{const a=evNorm(x.quote),b=evNorm(y.quote);return a.includes(b)||b.includes(a)};let miss=0;
+    raw.forEach(f=>{const m=hzMake(f,hz.text,"ai");if(!m){miss++;return}if(!live.some(x=>ov(x,m))&&!add.some(x=>ov(x,m)))add.push(m)});
+    hz.findings=hz.findings.filter(f=>f.status!=="outdated").concat(add);hz.miss=miss;hz.partial=(a===null||b===null);
     hz.checked=paras.map(hzH);hz.at=Date.now();
     toast(add.length?add.length+(add.length===1?" thing":" things")+" to look at.":"Nothing new to change.")})}
 
@@ -2192,9 +2356,9 @@ async function floorTab(n){
   return P(h)}
 async function openChapter(cid){
   const n=await dbGet("novels",S.novelId),D=await floorData(n),c=D.co[cid];if(!c)return;
-  openSheet('<div class="sheet-sticky-top"><div class="sheet-handle"></div><h2>Chapter '+c.order+'</h2></div><div class="field-hint" style="margin:0 0 10px">'+esc(c.title)+'</div><div class="btn-row" style="margin:0 0 6px"><button class="btn primary" data-do="readch" data-id="'+cid+'">Read chapter</button></div>'+D.list.filter(s=>s.parentId===cid).map(s=>'<div data-do="fsc" data-id="'+s.id+'" style="padding:12px 0;border-top:1px solid var(--border-soft);cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:space-between"><div style="min-width:0"><b>'+esc(s.title)+'</b><div class="field-hint">'+esc(clip(s.summary,100))+'</div></div>'+'<span style="display:flex;gap:6px;flex-shrink:0">'+STP(D.byPlan[s.id])+flagPill(D.byPlan[s.id])+'</span></div>').join(""))}
+  openSheet('<div class="sheet-sticky-top"><div class="sheet-handle"></div><h2>Chapter '+c.order+'</h2></div><div class="field-hint" style="margin:0 0 10px">'+esc(c.title)+'</div><div class="btn-row" style="margin:0 0 6px"><button class="btn primary" data-do="readch" data-id="'+cid+'">Read chapter</button></div>'+D.list.filter(s=>s.parentId===cid).map(s=>'<div data-do="fsc" data-id="'+s.id+'" style="padding:12px 0;border-top:1px solid var(--border-soft);cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:space-between"><div style="min-width:0"><b>'+esc(s.title)+'</b><div class="field-hint">'+esc(clip(s.summary,100))+'</div></div>'+'<span style="display:flex;gap:6px;flex-shrink:0;align-items:center">'+STP(D.byPlan[s.id])+flagPill(D.byPlan[s.id])+(D.byPlan[s.id]&&D.byPlan[s.id].currentVersionId?'<button class="btn ghost fit" data-do="fschz" data-id="'+s.id+'">Humanize</button>':'')+'</span></div>').join(""))}
 let scTab="read",scOpen=null,floorOpen=new Map();
-function msDrawerClose(){const w=document.getElementById("msDrawer");if(w)w.remove()}
+function msDrawerClose(){["msDrawer","hzQa"].forEach(i=>{const w=document.getElementById(i);if(w)w.remove()})}
 function scTabSet(t){$$("#sheetContent [data-sctab]").forEach(b=>{const on=b.dataset.sctab===t;b.classList.toggle("active",on);b.setAttribute("aria-selected",on?"true":"false")});$$("#sheetContent [data-scp]").forEach(p=>{p.hidden=p.dataset.scp!==t});$$("#sheetContent [data-act]").forEach(a=>{a.hidden=a.dataset.act!==(t==="humanize"?"hz":"main")})}
 async function msDrawerOpen(pid){
   msDrawerClose();const n=await dbGet("novels",S.novelId),D=await floorData(n);
@@ -2244,14 +2408,33 @@ addEventListener("click",async e=>{
   if(d==="msdclose"){msDrawerClose();return}
   if(d==="scgo"){const ta=$("#scT");let dirty=false;if(ta&&scOpen){const c=await sceneCur(scOpen);dirty=!!(c.cur&&ta.value.trim()!==c.cur.text.trim())}if(dirty){toast("Save your edits first, then switch scenes.");return}msDrawerClose();return openScene(id)}
   if(d==="fcht"){const w=document.querySelector('[data-rows="'+id+'"]');if(!w)return;const o=w.hidden;w.hidden=!o;floorOpen.set(id,o);t.setAttribute("aria-expanded",o?"true":"false");return}
+  if(d==="hzplan")return busyBtn(t,"Checking the plan...",()=>hzPlanCheck(scOpen));
+  if(d==="hzpex"){const u=Object.assign({},hzUi.get(id)||{});u.ex=!u.ex;hzUi.set(id,u);return hzRefresh(scOpen)}
+  if(d==="hzpkeep")return hzEdit(scOpen,hz=>{const f=hz.plan&&hz.plan.findings.find(x=>x.id===id);if(f)f.status="kept"});
+  if(d==="hzpreopen")return hzEdit(scOpen,hz=>{const f=hz.plan&&hz.plan.findings.find(x=>x.id===id);if(f)f.status="open"});
+  if(d==="hzped"){hzSub.v="copy";toast("Edit the passage here, then check against the plan again.");return hzEdit(scOpen,()=>{})}
+  if(d==="hzpfix")return(async()=>{const {rec,cur}=await sceneCur(scOpen),hz=hzGet(rec,cur),f=hz&&hz.plan&&hz.plan.findings.find(x=>x.id===id);if(!f)return;const hit=hzFind(hz.text,f.quote);if(!hit||hit.occ!==1){toast("That passage is no longer in the working copy.");return}hzSel={s:hit.at,e:hit.at+hit.exact.length,text:hit.exact};return hzAssist(scOpen,{key:"instr",instr:"Fix this problem with the passage and keep everything else it does for the scene: "+f.what+(f.fix?" Direction: "+f.fix:""),label:"Plan fix: "+HZ_PC[f.cat],mode:"rewrite"})})();
+  if(d==="hzpask")return(async()=>{const {rec,cur}=await sceneCur(scOpen),hz=hzGet(rec,cur),f=hz&&hz.plan&&hz.plan.findings.find(x=>x.id===id);if(!f)return;hzSel=null;hzChip();return hzAssist(scOpen,{key:"ask",instr:"This scene has a problem against its plan: "+f.what+(f.fix?" Suggested direction: "+f.fix:"")+" How could the scene repair it without losing what already works?",label:"Plan: "+HZ_PC[f.cat],mode:"advise"})})();
+  if(d==="fschz")return openScene(id,"humanize");
+  if(d==="hzplus")return hzQaOpen();
+  if(d==="hzqa")return hzQaRun(+id);
+  if(d==="hzqc")return hzQaRun(+id,t.dataset.name);
+  if(d==="hzchip"){if(hzSel){hzSel=null;hzChip();return}hzSub.v="copy";toast("Select a passage in Working copy to work on just that part.");return hzEdit(scOpen,()=>{})}
+  if(d==="hzsend"){const txt=hzDraft.trim();if(!txt){toast("Type what you want first, or tap + for Quick Actions.");return}const rw=!!hzSel&&!/\?\s*$/.test(txt);hzDraft="";return hzAssist(scOpen,{key:rw?"instr":"ask",instr:txt,label:rw?"Your instruction":"Your question",mode:rw?"rewrite":"advise"})}
+  if(d==="hzdismiss"||d==="hzdiscard")return hzEdit(scOpen,hz=>{hz.notes=arr0(hz.notes).filter(x=>x.id!==id)});
+  if(d==="hzretry")return(async()=>{const {rec,cur}=await sceneCur(scOpen),hz=hzGet(rec,cur),it=hz&&arr0(hz.notes).find(x=>x.id===id);if(!it)return;if(it.sel)hzSel={s:it.sel.s,e:it.sel.s+it.sel.text.length,text:it.sel.text};return hzAssist(scOpen,Object.assign({},it.spec,{replace:id}))})();
+  if(d==="hzapplyn")return hzEdit(scOpen,hz=>{const it=arr0(hz.notes).find(x=>x.id===id);if(!it)return;let at=hz.text.slice(it.sel.s,it.sel.s+it.sel.text.length)===it.sel.text?it.sel.s:-1;if(at<0){const h=hzFind(hz.text,it.sel.text);if(h&&h.occ===1)at=h.at}if(at<0){toast("That passage is no longer in the working copy.");return}hz.text=hz.text.slice(0,at)+it.out+hz.text.slice(at+it.sel.text.length);it.status="applied";it.from=it.sel.text;it.to=it.out;it.stale=false;hzSel=null});
+  if(d==="hzundon")return hzEdit(scOpen,hz=>{const it=arr0(hz.notes).find(x=>x.id===id);if(!it)return;const r=hzSplice(hz.text,it.to,it.from);if(!r){toast("The text around it has changed, so this cannot be undone here.");return}hz.text=r.text;it.status="proposed";it.stale=false});
+  if(d==="hzprefs"){const on=!!t.checked;return hzEdit(scOpen,hz=>{hz.usePrefs=on})}
   if(d==="hzopen"){scTab="humanize";scTabSet("humanize");const sc=$("#sheetContent");if(sc)sc.scrollTop=0;return}
   if(d==="hzrun")return busyBtn(t,"Checking...",()=>hzCheck(scOpen));
-  if(d==="hzsub")return hzEdit(scOpen,()=>{hzSub.v=id==="copy"?"copy":"findings"});
+  if(d==="hzsub")return hzEdit(scOpen,()=>{hzSub.v=["copy","results","plan"].includes(id)?id:"findings"});
   if(d==="hzapply")return hzEdit(scOpen,hz=>{const f=hz.findings.find(x=>x.id===id);if(!f)return;if(!hzApply(hz,f,f.rep))toast("That passage is no longer in the working copy.")});
   if(d==="hzopt")return hzEdit(scOpen,hz=>{const f=hz.findings.find(x=>x.id===id),o=f&&f.opts[+t.dataset.i];if(!f||o===undefined)return;if(!hzApply(hz,f,o))toast("That passage is no longer in the working copy.");else hzUi.delete(f.id)});
   if(d==="hzundo")return hzEdit(scOpen,hz=>{const f=hz.findings.find(x=>x.id===id);if(f)hzUndo(hz,f)});
   if(d==="hzkeep")return hzEdit(scOpen,hz=>{const f=hz.findings.find(x=>x.id===id);if(f)f.status="kept"});
   if(d==="hzreopen")return hzEdit(scOpen,hz=>{const f=hz.findings.find(x=>x.id===id);if(f)f.status="open"});
+  if(d==="hzopts"){const {rec,cur}=await sceneCur(scOpen),hz0=hzGet(rec,cur),f0=hz0&&hz0.findings.find(x=>x.id===id);if(f0&&!f0.opts.length&&!f0.optsTried){return busyBtn(t,"Thinking...",async()=>{const r=await generate("Task: Humanize options.\nGive up to three different ways to rewrite this stretch of a scene so it reads naturally. Each must fit in place of the quote, keep its meaning, tense and point of view, add no new facts, and never use an em dash. Return JSON: {\"options\":[\"...\"]}\n\nQUOTE: \""+f0.quote+"\"\nSURROUNDING TEXT: "+clip(hz0.text.slice(Math.max(0,hz0.text.indexOf(f0.quote)-300),hz0.text.indexOf(f0.quote)+f0.quote.length+300),700)+(has(f0.why)?"\nWHAT IS WRONG: "+f0.why:""),{system:SYS_H,json:true,temperature:.7,timeoutMs:40000}).catch(()=>null);let o=[];try{o=JSON.parse((r&&r.text||"{}").replace(/```json|```/g,"")).options}catch(e){}await hzEdit(scOpen,hz=>{const f=hz.findings.find(x=>x.id===id);if(!f)return;f.optsTried=true;f.opts=arr0(o).map(x=>String(x).replace(/\u2014/g,",")).filter(x=>x&&x!==f.rep&&x!==f.quote&&wc(x)<=40).slice(0,3);if(!f.opts.length)toast("No other options came back.")});const u=Object.assign({},hzUi.get(id)||{});u.op=true;hzUi.set(id,u);return hzRefresh(scOpen)})}}
   if(d==="hzopts"||d==="hzex"||d==="hzed"||d==="hzedx"){const u=Object.assign({},hzUi.get(id)||{});if(d==="hzopts")u.op=!u.op;if(d==="hzex")u.ex=!u.ex;if(d==="hzed")u.ed=true;if(d==="hzedx")u.ed=false;hzUi.set(id,u);return hzRefresh(scOpen)}
   if(d==="hzedsave"){const el=document.getElementById("hzE"+id),v=el?el.value.trim():null;if(v===null)return;return hzEdit(scOpen,hz=>{const f=hz.findings.find(x=>x.id===id);if(!f)return;if(!hzApply(hz,f,v))toast("That passage is no longer in the working copy.");else{const u=Object.assign({},hzUi.get(id)||{});u.ed=false;hzUi.set(id,u)}})}
   if(d==="hzall")return hzEdit(scOpen,hz=>{const list=hz.findings.filter(f=>f.status==="open"&&f.safe);if(!list.length)return;const before=hz.text,ids=[];list.forEach(f=>{if(hzApply(hz,f,f.rep))ids.push(f.id)});hz.snap={before,after:hz.text,ids};toast("Applied "+ids.length+". You can undo them all together.")});
@@ -3775,7 +3958,7 @@ addEventListener("click",async e=>{
   if(d==="goask"){askPane="chat";S.tab="ask";history.replaceState(S,"");await render();return askScroll()}
 });
 
-const BUILD={tag:"h1-b1",date:"30 Nov 2026",note:"Humanizer H1: Humanize tab with a working copy, Prose Check and actionable findings"};
+const BUILD={tag:"h3-b1",date:"30 Nov 2026",note:"Humanizer H3: plan check (narrative dimension) kept apart from Prose Check, Humanize from the chapter list"};
 const PROSE_NEW={syntax:[["simple","Simple"],["moderate","Moderate"],["complex","Complex"]],clauses:[["low","Low"],["balanced","Balanced"],["high","High"]],cadence:[["direct","Direct"],["varied","Varied"],["flowing","Flowing"],["deliberate","Deliberate"]],paragraphing:[["compact","Compact"],["balanced","Balanced"],["spacious","Spacious"]],subtext:[["explicit","Explicit"],["balanced","Balanced"],["implicit","Implicit"]],distance:[["close","Close"],["moderate","Moderate"],["distant","Distant"]],emotion:[["restrained","Restrained"],["balanced","Balanced"],["expressive","Expressive"]]};
 Object.assign(PSEG,PROSE_NEW);
 PSEG.rhythm=[["short","Short"],["mixed","Varied"],["long","Extended"]];
