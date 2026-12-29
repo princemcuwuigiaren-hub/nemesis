@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no"><title>Nemesis</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1014;--bar:#15171d;--card:#1d2027;--line:#2a2e38;--tx:#ece9e2;--mu:#9a9da8;--you:#dfa54c;--nem:#63c7b8;--warm:#27231f}
+[data-t=light]{--bg:#f7f6f3;--bar:#fff;--card:#fff;--line:#dedbd3;--tx:#1b1c21;--mu:#5d606b;--you:#8b5b0b;--nem:#0d6e62;--warm:#fbf3e4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.18;margin:0}h2{font-size:22px}h3{font-size:18px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mu)}.eye{color:var(--you);letter-spacing:.18em;text-transform:uppercase}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hd{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;background:var(--bar);border-bottom:1px solid var(--line)}
+.hd .grow{flex:1;min-width:0}.hd h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb{width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.wrap{max-width:540px;margin:auto;padding:18px 18px 150px}
+.tag{font:italic 600 14px Fraunces,Georgia,serif;color:var(--you)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}.book svg,.mini svg{display:block;width:100%;aspect-ratio:2/3;border-radius:14px;border:1px solid var(--line)}
+.book h3{margin-top:9px;font-size:17px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--nem);margin-right:7px}
+.fab{position:fixed;right:20px;bottom:calc(env(safe-area-inset-bottom) + 24px);width:60px;height:60px;border-radius:50%;background:var(--you);color:var(--bg);display:grid;place-items:center;box-shadow:0 8px 24px #0007}
+.hero{display:flex;gap:18px;padding-bottom:22px;border-bottom:1px solid #dfa54c55}.mini{width:118px;flex:none}.big{font:600 36px Fraunces,Georgia,serif}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:3px 12px;font:12px 'JetBrains Mono',monospace;color:var(--nem)}
+.cont{background:var(--warm);border:1px solid var(--you);border-radius:18px;padding:20px;margin:22px 0}
+.cta{display:block;width:100%;text-align:center;background:var(--you);color:var(--bg);font-weight:600;border-radius:12px;padding:14px;margin-top:16px}
+.card{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;margin:10px 0}
+.label{font:600 13px Fraunces,Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--you);margin:22px 0 8px}
+.seg{display:flex;gap:4px;background:var(--card);border-radius:30px;padding:4px;margin-bottom:16px}.seg button{flex:1;text-align:center;padding:8px;border-radius:30px;color:var(--mu);font-weight:600}.seg [aria-pressed=true]{background:var(--bg);color:var(--tx)}
+.msg{margin:18px 0}.you{margin-left:40px;background:var(--warm);border-radius:18px 18px 4px 18px;padding:12px 15px}.who{display:flex;gap:7px;align-items:center;color:var(--nem);font:600 14px Fraunces,Georgia,serif}.nem{border-left:2px solid var(--nem);padding-left:14px}
+.lock{border:1px solid var(--you);background:var(--warm);display:flex;gap:12px}.lock>svg{color:var(--you);width:30px;height:30px}
+.nem .btn{display:block}
+.btn{border:1px solid var(--line);border-radius:30px;padding:8px 16px;margin:10px 8px 0 0}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:3}.comp{display:flex;align-items:center;gap:6px;margin:0 14px 10px;background:var(--card);border:1px solid var(--line);border-radius:32px;padding:6px}
+.comp:focus-within{border-color:var(--nem)}textarea{flex:1;min-width:0;resize:none;border:0;outline:0;background:none;color:inherit;font:inherit;height:38px;padding:8px 4px}
+nav{display:flex;background:var(--bar);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:11px 0;color:var(--mu);font-size:13px}nav [aria-current]{color:var(--you);font-weight:600}
+.veil{position:fixed;inset:0;background:#000a;z-index:5;display:flex;align-items:flex-end}.sheet{width:100%;max-height:88%;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;border-top:1px solid var(--line)}.sheet .hd{padding-top:14px}.sheet .body{padding:4px 18px 28px}
+.field{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;display:block}
+
+select,input[type=file]{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;max-width:100%}.row{display:flex;gap:8px;margin-top:12px}.nem{white-space:pre-wrap}.nem .btn{white-space:normal}.msg.you{white-space:pre-wrap}button:disabled{opacity:.5}.seg{overflow-x:auto}.seg button{padding:8px 6px;font-size:13px}button.lock{text-align:left}
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}html,body{touch-action:pan-x pan-y}input,textarea,select{font-size:16px}
+</style></head><body><div id="app"></div><div id="sh"></div>
+<script>
+const P={back:'M19 12H5M11 6l-6 6 6 6',close:'M6 6l12 12M18 6L6 18',plus:'M12 5v14M5 12h14',send:'M21 3L10 14M21 3l-7 18-4-7-7-4z',set:'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4',sun:'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M19 5l-1 1M6 18l-1 1',Overview:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',Manuscript:'M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11',Memory:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',Nemesis:'M4 20L14 4l1 8zM20 4L10 20l-1-8z',lock:'M6 11h12v9H6zM8 11V8a4 4 0 018 0v3'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`,esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function art(b,n){const h=(172+n*71||172)%360,words=b.t.split(' '),last=words.pop();return`<svg viewBox="0 0 200 300" role="img" aria-label="Cover of ${esc(b.t)}"><defs><linearGradient id="g${n}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="hsl(${h} 45% 9%)"/><stop offset=".62" stop-color="hsl(${h} 48% 36%)"/><stop offset="1" stop-color="hsl(${h} 40% 6%)"/></linearGradient></defs><rect width="200" height="300" fill="url(#g${n})"/><circle cx="100" cy="128" r="46" fill="hsl(${(h+200)%360} 70% 78%)" opacity=".85"/><path d="M0 190L45 145 80 188 125 125 200 205V300H0z" fill="hsl(${h} 38% 13%)"/><path d="M0 232Q60 195 110 228T200 215V300H0z" fill="hsl(${h} 40% 6%)"/><g fill="#f3ecdc" text-anchor="middle" font-family="Fraunces,Georgia,serif"><text x="100" y="44" font-size="14" letter-spacing="3">${esc(words.join(' ').toUpperCase())}</text><text x="100" y="74" font-size="25" font-weight="600">${esc(last.toUpperCase())}</text><text x="100" y="280" font-size="9" letter-spacing="3"></text></g></svg>`}
+const STATES=['Possibility','Intended','Established','Superseded','Rejected'],id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const req=r=>new Promise((y,n)=>{r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)}),store=()=>db.transaction('k','readwrite').objectStore('k');
+const save=()=>req(store().put(S,'novel')).catch(()=>{note='Not saved: phone storage failed. Export a backup now.';draw()});
+async function setKey(v){let c=await req(store().get('ck'));if(!c){c=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);await req(store().put(c,'ck'))}
+ const iv=crypto.getRandomValues(new Uint8Array(12));await req(store().put({iv,d:await crypto.subtle.encrypt({name:'AES-GCM',iv},c,new TextEncoder().encode(v))},'key'));KEY=v}
+const RULES=`You are Nemesis, co-author of a novel, with your own creative judgement. The author has final authority.
+Lead with your strongest point, briefly. Disagree when warranted; change your mind only if the reason answers your concern. A closing question is optional.
+LOCKED decisions are settled: follow them and never argue them again (you may note new downstream problems). Never bring back REJECTED ideas. Never treat Intended or Possibility as having happened.
+Do not write scene prose unless the request is DRAFT.
+Answer as JSON: {"reply":string,"title":string,"scenes":[{"title":string,"chapter":string,"brief":string}],"draft":string,"memory":[{"text":string,"state":"Possibility"|"Intended"|"Established"|"Rejected","knows":string,"reader":string,"origin":"Author"|"Nemesis"|"Both","why":string}],"instructions":{"who":string,"voice":string,"mood":string,"hide":string,"keep":string}}.
+title is empty unless you and the author have settled on a new title.
+In Discovery planning, work only on the next scene and leave scenes empty. In Forward plan, work out a run of connected scenes with their order and consequences; once the direction is clear or the author asks, propose 2 to 5 new scenes in scenes, without repeating listed ones.
+instructions is filled only when the request is PREPARE, and never contains scene prose.
+origin says whose idea a line was; why gives the reason in one sentence, only if it was actually discussed.
+memory holds only proposals for the author to review: facts the author stated or agreed, or, after a draft, what the scene did, who knows it and what the reader knows.`;
+function context(sc,B){const line=r=>`- [${r.locked?'LOCKED':r.state}${r.stale?', needs review':''}] ${r.text}${r.knows?' | known by: '+r.knows:''}${r.reader?' | reader: '+r.reader:''}`;
+ return RULES+'\n\nTITLE: '+B.t+'\nPREMISE: '+B.premise+'\nPLANNING: '+B.mode+'\n\nSTORY MEMORY\n'+B.mem.filter(r=>r.locked||r.state!=='Superseded').map(line).join('\n')+'\n\nSCENES\n'+B.scenes.map((s,i)=>`${i+1}. ${s.title}: ${s.brief}`).join('\n')+(sc?'\n\nCURRENT SCENE INSTRUCTIONS\n'+insText(sc)+'\n\nCURRENT SCENE DRAFT\n'+(sc.draft||'none'):'')}
+async function call(model,sys,msgs){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':KEY},signal:AbortSignal.timeout(120000),
+ body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:msgs,generationConfig:{responseMimeType:'application/json'}})});
+ if(!r.ok){const e=new Error(r.status===429?model+' has hit its limit. Try later or set a backup model.':r.status===404?'Model not found: '+model:'Google refused the request ('+r.status+'). Check your key.');e.status=r.status;throw e}
+ const p=(await r.json()).candidates?.[0]?.content?.parts||[];try{return JSON.parse(p.filter(x=>!x.thought).map(x=>x.text||'').join(''))}catch(e){throw new Error('The reply came back incomplete. Nothing was saved; try again.')}}
+async function ask(text,sc,draft,prep){if(busy)return;const B=cur();if(!KEY){note='Add your Gemini API key in Settings first.';return draw()}
+ busy=true;note='';draw();const hist=B.chat.slice(-12).map(c=>({role:c.me?'user':'model',parts:[{text:c.text}]}));
+ const msgs=[...hist,{role:'user',parts:[{text:draft?`DRAFT scene "${sc.title}". Brief: ${sc.brief}\n${insText(sc)}`:text}]}];
+ try{const sys=context(sc,B);let o,used=S.model;try{o=await call(used,sys,msgs)}catch(e){if(e.status!==429||!S.backup)throw e;used=S.backup;o=await call(used,sys,msgs);note='Switched to backup model '+used+'.'}
+  if(draft){if(!o.draft)throw new Error('No draft came back. Try again.');if(sc.draft)(sc.old=sc.old||[]).push(sc.draft);sc.draft=o.draft;stale(sc,B)}
+  if(!draft&&B.say.trim()===text)B.say='';
+  if(prep&&o.instructions)sc.suggest=o.instructions;
+  B.chat.push({me:1,text:draft?'Authorised a draft of '+sc.title:text},{text:o.reply||'Draft ready.'});
+  for(const m of o.memory||[])if(m.text)B.pending.push({id:id(),text:String(m.text),state:STATES.includes(m.state)?m.state:'Possibility',knows:m.knows||'',reader:m.reader||'',origin:['Author','Nemesis','Both'].includes(m.origin)?m.origin:'',why:String(m.why||''),at:day(),scene:sc?.id||'',on:false});
+  if(o.title&&o.title!==B.t)B.proposal=String(o.title);
+  if(B.mode==='Forward plan')for(const n of o.scenes||[])if(n.title)(B.plan=B.plan||[]).push({id:id(),title:String(n.title),ch:String(n.chapter||'Chapter 1'),brief:String(n.brief||'')});
+  await save()}catch(e){note=e.name==='TimeoutError'?'The model took too long. Try again.':e.message}busy=false;draw()}
+const stale=(sc,B)=>B.mem.forEach(r=>{if(r.scene===sc.id&&!r.locked)r.stale=true});
+const opts=v=>STATES.map(s=>`<option ${s===v?'selected':''}>${s}</option>`).join('');
+let S={books:[],model:'gemini-4-hydrogen',backup:'',theme:'dark'},db,KEY='',busy=false,note='',filter='All',only='',v={s:'lib',t:'Overview',sh:null};
+const $=i=>document.getElementById(i),val=i=>$(i).value.trim(),cur=()=>S.books.find(b=>b.id===v.b);
+const blank=(t,premise)=>({id:id(),t,premise,mode:'Discovery',chat:[],scenes:[],mem:[],pending:[],say:'',proposal:''});
+const words=b=>b.scenes.reduce((n,s)=>n+((s.draft||'').match(/\S+/g)?.length||0),0);
+const where=(b,r)=>b.scenes.find(s=>s.id===r.scene)?.title||'Conversation';
+const rb=(a,i,l)=>`<button class="rb" ${a} aria-label="${l}">${ic(i)}</button>`,head=(l,t,r)=>`<header class="hd">${l}<div class="grow">${t}</div>${r}</header>`;
+const status=()=>(note?`<div class="card" role="status">${esc(note)}</div>`:'')+(busy?'<p class="mono" role="status">Nemesis is thinking.</p>':'');
+const field=(i,label,value,h=50)=>`<label class="label" for="${i}">${label}</label><textarea class="field" id="${i}" style="height:${h}px">${esc(value||'')}</textarea>`;
+const chips=(list,on,a)=>`<div class="seg">${list.map(x=>`<button data-${a}="${x}" aria-pressed="${x===on}">${x}</button>`).join('')}</div>`;
+const review=b=>b.pending.length?`<div class="card"><h3>Review memory</h3><div class="mono">Only ticked lines are saved.</div>${b.pending.map(p=>`<div data-p="${p.id}"><label class="row"><input type="checkbox" ${p.on?'checked':''}>Keep</label><select aria-label="State">${opts(p.state)}</select><textarea class="field" aria-label="Memory" style="height:76px">${esc(p.text)}</textarea><div class="mono">${esc([p.knows&&'Known by: '+p.knows,p.reader&&'Reader: '+p.reader,p.origin&&'Idea from: '+p.origin,p.why&&'Why: '+p.why].filter(Boolean).join('. '))}</div></div>`).join('')}<button class="cta" data-approve>Save ticked lines</button></div>`:'';
+const memCard=(b,r)=>`<button class="card ${r.locked?'lock':''}" data-sheet="mem:${r.id}">${r.locked?ic('lock'):''}<div><div class="mono eye">${r.locked?'Settled by you':r.state}${r.stale?' · needs review':''}</div><h3>${esc(r.text)}</h3><div class="mono">${esc(where(b,r))}</div></div></button>`;
+const forward=b=>{if(b.mode!=='Forward plan')return'';const up=b.scenes.filter(s=>!s.draft);
+ return`<div class="label">Scenes ahead</div>`+(up.map((s,n)=>`<button class="card" data-sheet="scene:${s.id}"><div class="mono">${n+1} · ${esc(s.ch)}</div><h3>${esc(s.title)}</h3><div>${esc(s.brief)}</div></button>`).join('')||'<p>Nothing planned ahead yet. Ask Nemesis to plan the next few scenes.</p>')};
+const planned=b=>b.mode==='Forward plan'&&b.plan?.length?`<div class="label">Proposed scenes</div>`+b.plan.map(s=>`<div class="card"><h3>${esc(s.title)}</h3><div class="mono">${esc(s.ch)}</div><div>${esc(s.brief)}</div><button class="btn" data-addplan="${s.id}">Add to manuscript</button><button class="btn" data-dropplan="${s.id}">Decline</button></div>`).join(''):'';
+const INS={who:'Characters and motives',voice:'Point of view and dialogue',mood:'Emotion, pacing and atmosphere',hide:'Must stay hidden',keep:'Continuity and must include'};
+const insText=s=>Object.entries(INS).filter(([k])=>s.ins?.[k]).map(([k,l])=>l+': '+s.ins[k]).join('\n');
+const day=()=>new Date().toISOString().slice(0,10);
+const tabs={
+Overview:b=>{const next=b.scenes.find(s=>!s.draft);return`<div class="hero"><div class="mini">${art(b,S.books.indexOf(b))}</div><div><h2>${esc(b.t)}</h2><div class="big">${words(b).toLocaleString()}</div><div class="mono">words · ${b.scenes.length} scenes</div></div></div><div class="cont"><div class="mono eye">Continue</div><h2>${esc(next?next.title:'Talk it through')}</h2><button class="cta" data-tab="Nemesis">Continue with Nemesis</button></div>${field('title','Title',b.t)}${field('premise','Premise',b.premise,120)}`},
+Manuscript:b=>[...new Set(b.scenes.map(s=>s.ch))].map(c=>`<div class="label">${esc(c)}</div>`+b.scenes.filter(s=>s.ch===c).map(s=>`<button class="card" data-sheet="scene:${s.id}"><h3>${esc(s.title)}</h3><div class="mono">${s.draft?'Drafted':'Not drafted'}</div></button>`).join('')).join('')+(b.scenes.length?'':'<p>No scenes yet. Add the first when you know what should happen.</p>')+'<button class="cta" data-add>Add scene</button>',
+Memory:b=>chips(['All',...STATES],filter,'f')+`<select id="only" aria-label="Scene"><option value="">Story view</option>${b.scenes.map(s=>`<option value="${s.id}" ${s.id===only?'selected':''}>Scene: ${esc(s.title)}</option>`).join('')}</select>`+(b.mem.filter(r=>(filter==='All'||r.state===filter)&&(!only||r.scene===only)).map(r=>memCard(b,r)).join('')||'<p>Nothing remembered here yet.</p>'),
+Nemesis:b=>chips(['Discovery','Forward plan'],b.mode,'mode')+forward(b)+(b.chat.length?'':`<p class="who">${ic('Nemesis')}Nemesis</p><p class="nem">Tell me what you have, even if it’s one image.</p>`)+b.chat.map(c=>c.me?`<div class="msg you">${esc(c.text)}</div>`:`<div class="msg"><div class="who">${ic('Nemesis')}Nemesis</div><div class="nem">${esc(c.text)}<button class="btn" data-sheet="auth">Author’s Authority</button></div></div>`).join('')+(b.proposal?`<div class="card"><div class="mono eye">Proposed change</div><h3>Rename to “${esc(b.proposal)}”</h3><button class="btn" data-rename="1">Approve</button><button class="btn" data-rename="">Decline</button></div>`:'')+planned(b)+review(b)};
+function sheet(b){const[k,i]=v.sh.split(':');let m;
+ if(k==='new')m=['New novel',field('nt','Working title','')+field('idea','What do you have?','',120)+'<button class="cta" data-create>Start with Nemesis</button>'];
+ else if(k==='set')m=['Settings',field('model','Model',S.model)+field('bk','Backup model when the limit is hit',S.backup)+`<label class="label" for="key">Gemini API key ${KEY?'(saved)':''}</label><input class="field" id="key" type="password" autocomplete="off"><button class="cta" data-save>Save settings</button><button class="btn" data-theme-btn>Light or dark</button><button class="btn" data-export>Export backup</button><label class="label" for="file">Restore a backup (replaces all novels)</label><input type="file" id="file" accept=".json"><button class="btn" data-import>Replace with this file</button>`];
+ else if(k==='auth')m=['Author’s Authority','<p>Nemesis will follow this and won’t argue it again.</p>'+field('dec','Your decision','',110)+'<button class="cta" data-settle>Settle it</button>'];
+ else if(k==='scene'){const s=b?.scenes.find(x=>x.id===i);if(!s)return'';m=[esc(s.title),field('st','Scene title',s.title)+field('sc','Chapter',s.ch)+field('sb','Brief: purpose, events, what stays hidden',s.brief,120)+Object.entries(INS).map(([k,l])=>field('in_'+k,l,s.ins?.[k],70)).join('')+(s.suggest?`<div class="card"><div class="mono eye">Nemesis suggests</div>${Object.entries(INS).filter(([k])=>s.suggest[k]).map(([k,l])=>`<h3>${l}</h3><div>${esc(s.suggest[k])}</div>`).join('')}<button class="btn" data-use>Use these</button><button class="btn" data-nouse>Decline</button></div>`:'')+`<button class="btn" data-prep ${busy?'disabled':''}>Ask Nemesis to prepare instructions</button>`+field('sd','Draft',s.draft,260)+`<button class="cta" data-draft ${busy?'disabled':''}>Authorise draft</button>${s.old?.length?'<button class="btn" data-undo>Restore previous draft</button>':''}`+review(b)]}
+ else{const r=b?.mem.find(x=>x.id===i);if(!r)return'';m=['Memory',field('mt','Entry',r.text,110)+`<label class="label" for="ms">State</label><select id="ms">${opts(r.state)}</select><div class="label">History</div><div class="card"><div>Idea from: ${esc(r.origin||'Not recorded')}</div><div>Why: ${esc(r.why||'Not recorded')}</div><div class="mono">${esc(where(b,r))} · ${r.at||'date not recorded'}</div></div>${(r.history||[]).slice().reverse().map(x=>`<div class="card"><div class="mono">${esc(x.state)} · changed ${x.at||''}</div>${esc(x.text)}</div>`).join('')}<button class="cta" data-keep>Save</button>${r.locked?'<button class="btn" data-unlock>Reopen this decision</button>':''}`]}
+ return`<div class="veil"><section class="sheet" role="dialog" aria-modal="true" aria-label="${m[0]}">${head('',`<h2>${m[0]}</h2>`,rb('data-close','close','Close'))}<div class="body">${status()}${m[1]}</div></section></div>`}
+function draw(){const b=cur();if(v.s==='work'&&!b)v={s:'lib',t:'Overview',sh:null};document.documentElement.dataset.t=S.theme==='light'?'light':'';const top=$('sh').querySelector('.sheet')?.scrollTop||0;
+ if(v.s==='lib')$('app').innerHTML=head('',`<h1 style="font-size:28px">${ic('Nemesis')} Nemesis</h1><div class="tag">Two minds. Your final word.</div>`,rb('data-theme-btn','sun','Switch theme')+rb('data-sheet="set"','set','Settings'))+`<main class="wrap">${status()}<h2 style="text-align:center;margin-bottom:18px">Library</h2><div class="grid">${S.books.map((x,i)=>`<button class="book" data-b="${x.id}">${art(x,i)}<h3>${esc(x.t)}</h3><div class="mono"><span class="dot"></span>${x.scenes.length} scenes</div></button>`).join('')}</div>${S.books.length?'':'<p style="text-align:center">Your first novel starts with one idea.</p>'}</main><button class="fab" data-sheet="new" aria-label="New novel">${ic('plus')}</button>`;
+ else $('app').innerHTML=head(rb('data-back','back','Back to Library'),`<h2>${esc(b.t)}</h2>`,rb('data-sheet="set"','set','Settings'))+`<main class="wrap">${status()}${tabs[v.t](b)}</main><div class="dock">${v.t==='Nemesis'?`<div class="comp"><textarea id="say" aria-label="Message Nemesis">${esc(b.say)}</textarea>${rb(`data-send ${busy?'disabled':''}`,'send','Send')}</div>`:''}<nav>${Object.keys(tabs).map(t=>`<button data-tab="${t}" ${t===v.t?'aria-current="page"':''}>${ic(t)}${t}</button>`).join('')}</nav></div>`;
+ $('sh').innerHTML=v.sh?sheet(b):'';const n=$('sh').querySelector('.sheet');if(n)n.scrollTop=top;document.body.style.overflow=v.sh?'hidden':''}
+const push=n=>{v=n;note='';history.pushState(n,'');draw()},swap=n=>{v=n;note='';history.replaceState(n,'');draw()};
+document.addEventListener('click',async e=>{if(e.target.classList.contains('veil'))return history.back();const t=e.target.closest('button');if(!t)return;const d=t.dataset,b=cur(),[k,i]=(v.sh||'').split(':'),s=b?.scenes.find(x=>x.id===i),r=b?.mem.find(x=>x.id===i);
+ if('themeBtn'in d)S.theme=S.theme==='light'?'dark':'light';
+ else if(d.b){only='';filter='All';push({s:'work',b:d.b,t:'Overview',sh:null});return scrollTo(0,0)}
+ else if(d.sheet)return push({...v,sh:d.sheet});
+ else if('close'in d||'back'in d)return history.back();
+ else if(d.tab){swap({...v,t:d.tab,sh:null});return scrollTo(0,0)}
+ else if(d.f)filter=d.f;else if(d.mode)b.mode=d.mode;
+ else if(d.addplan){const n=b.plan.find(x=>x.id===d.addplan);if(n)b.scenes.push({...n,draft:''});b.plan=b.plan.filter(x=>x!==n)}
+ else if(d.dropplan)b.plan=b.plan.filter(x=>x.id!==d.dropplan);
+ else if('create'in d){const n=blank(val('nt')||'Untitled novel',val('idea'));n.say=n.premise;S.books.push(n);await save();return swap({s:'work',b:n.id,t:'Nemesis',sh:null})}
+ else if('send'in d){const x=b.say.trim();return x&&ask(x)}
+ else if('settle'in d){const x=val('dec');if(!x)return;b.mem.push({id:id(),text:x,state:'Intended',locked:true,scene:'',origin:'Author',why:'Settled by Author’s Authority.',at:day()});b.chat.push({me:1,text:'Author’s Authority: '+x});await save();return history.back()}
+ else if(d.rename!==undefined){if(d.rename)b.t=b.proposal;b.proposal=''}
+ else if('approve'in d){const ok=b.pending.filter(p=>p.on&&p.text.trim());b.mem.push(...ok.map(({on,...p})=>p));b.pending=[];note=ok.length+' saved to memory.'}
+ else if('add'in d){const n={id:id(),title:'Scene '+(b.scenes.length+1),ch:b.scenes.at(-1)?.ch||'Chapter 1',brief:'',draft:''};b.scenes.push(n);await save();return push({...v,sh:'scene:'+n.id})}
+ else if('prep'in d){await save();return ask('PREPARE writing instructions for scene "'+s.title+'". Brief: '+s.brief+'\n'+insText(s),s,false,true)}
+ else if('use'in d){s.ins=s.ins||{};for(const k in INS)if(s.suggest[k])s.ins[k]=String(s.suggest[k]);delete s.suggest}
+ else if('nouse'in d)delete s.suggest;
+ else if('draft'in d){await save();return ask('',s,true)}
+ else if('undo'in d){const p=s.old.pop();s.old.unshift(s.draft);s.draft=p;stale(s,b)}
+ else if('keep'in d){const x=val('mt');if(!x)return;(r.history=r.history||[]).push({text:r.text,state:r.state,at:day()});r.text=x;r.state=$('ms').value;r.stale=false;note='Memory updated.'}
+ else if('unlock'in d){(r.history=r.history||[]).push({text:r.text,state:'Locked, then reopened',at:day()});r.locked=false;note='Decision reopened.'}
+ else if('save'in d){try{if(val('key'))await setKey(val('key'));S.model=val('model')||'gemini-4-hydrogen';S.backup=val('bk');note='Settings saved.'}catch(x){note='The key could not be saved securely on this browser.'}}
+ else if('export'in d){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify({app:'nemesis',v:2,data:S})],{type:'application/json'}));l.download='nemesis-backup.json';l.click();return}
+ else if('import'in d){if(busy)return;try{const j=JSON.parse(await $('file').files[0].text());S=read(j);note='Backup restored.'}catch(x){note='Choose a valid Nemesis backup file. Nothing was changed.'}}
+ await save();draw()});
+const good=b=>b&&['chat','scenes','mem','pending'].every(k=>Array.isArray(b[k]));
+function old(o){const n=Object.assign(blank('My first novel',''),{chat:o.chat,scenes:o.scenes.map(s=>({ch:'Chapter 1',...s})),mem:o.mem,pending:o.pending,say:o.say||''});return n}
+function read(j){const d=j.data;if(j.app!=='nemesis')throw 0;if(j.v===2&&Array.isArray(d.books)&&d.books.every(good))return d;if(j.v===1&&good(d))return{books:[old(d)],model:d.model,backup:d.backup,theme:d.theme};throw 0}
+document.addEventListener('input',e=>{const t=e.target,b=cur();if(!b)return;const[k,i]=(v.sh||'').split(':'),s=k==='scene'&&b.scenes.find(x=>x.id===i),p=b.pending.find(x=>x.id===t.closest('[data-p]')?.dataset.p);
+ if(p){if(t.type==='checkbox')p.on=t.checked;else if(t.tagName==='SELECT')p.state=t.value;else p.text=t.value}
+ else if(t.id==='say')b.say=t.value;else if(t.id==='premise')b.premise=t.value;else if(t.id==='title')b.t=t.value.trim()||b.t;
+ else if(t.id==='only'){only=t.value;return draw()}
+ else if(s&&t.id==='sd'){if(!t.dataset.kept){if(s.draft)(s.old=s.old||[]).push(s.draft);t.dataset.kept=1;stale(s,b)}s.draft=t.value}
+ else if(s&&t.id.startsWith('in_'))(s.ins=s.ins||{})[t.id.slice(3)]=t.value;else if(s&&t.id==='sb')s.brief=t.value;else if(s&&t.id==='sc')s.ch=t.value.trim()||s.ch;else if(s&&t.id==='st')s.title=t.value.trim()||s.title;else return;save()});
+onpopstate=e=>{v=e.state||{s:'lib',t:'Overview',sh:null};note='';draw()};
+async function init(){const o=indexedDB.open('nemesis',1);o.onupgradeneeded=()=>o.result.createObjectStore('k');db=await req(o);const x=await req(store().get('novel'));
+ if(x?.books)Object.assign(S,x);else if(x){await req(store().put(x,'v1'));Object.assign(S,{model:x.model,backup:x.backup,theme:x.theme});if(x.chat?.length||x.scenes?.length||x.mem?.length||x.pending?.length)S.books=[old(x)];await save()}
+ try{const k=await req(store().get('key')),c=await req(store().get('ck'));if(k)KEY=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:k.iv},c,k.d))}catch(e){note='Saved API key could not be read. Enter it again.'}
+ v=history.state||v;history.replaceState(v,'');draw()}
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
+for(const n of ['touchstart','touchmove'])document.addEventListener(n,e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('gesturestart',e=>e.preventDefault());
+init().catch(()=>{$('app').textContent='Nemesis could not open its storage. Use Chrome, outside private mode.'});
+</script></body></html>
